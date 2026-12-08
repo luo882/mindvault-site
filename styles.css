@@ -1546,6 +1546,8 @@ kbd {
   line-height: 1.7;
   color: #a1a1a6;
 }
+.license-link { color: #8f8fff; border-bottom: 1px solid rgba(143,143,255,.4); padding-bottom: 1px; }
+.license-link:hover { color: #b9b9ff; }
 .dl-license span {
   display: block;
   font-size: 10.5px;
@@ -1569,6 +1571,8 @@ kbd {
 .footer-meta { text-align: right; line-height: 1.8; }
 .footer-meta p { font-size: 11.5px; }
 .foot-notice { color: #a1a1a6; }
+.foot-notice a { color: #a1a1a6; border-bottom: 1px solid rgba(255,255,255,.18); }
+.foot-notice a:hover { color: #f5f5f7; }
 
 /* ============================================================
    RESPONSIVE
