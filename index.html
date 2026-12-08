@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MindVault 思维仓 — 文件即节点，文件夹即结构</title>
+<meta name="description" content="MindVault 把任意文件夹变成可交互的思维导图：拖拽即移动、右键即操作、Ctrl+K 即找到，AI 读懂你的上下文。本地优先，Windows 10 / 11。官方分发仅供个人使用，禁止商业用途。" />
+<link rel="canonical" href="https://luo882.github.io/mindvault-site/" />
+<meta property="og:title" content="MindVault 思维仓 — 文件即节点，文件夹即结构" />
+<meta property="og:description" content="把任意文件夹变成可交互的思维导图。官方分发仅供个人使用，禁止商业用途。" />
+<meta property="og:url" content="https://luo882.github.io/mindvault-site/" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#08080a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235B5CF6'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3Ccircle cx='17' cy='22' r='3' fill='white'/%3E%3Ccircle cx='17' cy='32' r='3' fill='white'/%3E%3Ccircle cx='17' cy='42' r='3' fill='white'/%3E%3Ccircle cx='49' cy='32' r='4' fill='white'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4.5 5.5h15v13h-15z"/><path d="M8 9.5h8M8 13h6"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="5" height="15" rx="1.5"/><rect x="9.5" y="4.5" width="5" height="10" rx="1.5"/><rect x="15.5" y="4.5" width="5" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 6.5h9M4 12h13M4 17.5h6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8L13.8 12 12 17.5 10.2 12 4.5 10.8 10.2 9z"/><path d="M18.5 16.5 19.2 18.6 21.5 19.3 19.2 20 18.5 22 17.8 20 15.5 19.3 17.8 18.6z"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6.5 19.5 12 14 17.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10 12 14.5 16.5 10M4.5 19.5h15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M11 3.5H20v9l-8.5 8.5L3.5 13z"/><circle cx="16" cy="8" r="1.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.3-6 7-6s6.2 2 7 6"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17M8 7.5 12 3.5l4 4M8 16.5l4 4 4-4M7.5 8l-4 4 4 4M16.5 8l4 4-4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 3.5h5M6.5 6.5l1 14h9l1-14M10 10.5v6M14 10.5v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.2 3.1M6.2 6.7A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1 0 1.9-.2 2.7-.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 1 0-6.4-6.4L11.2 6"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.6 2.6a4.5 4.5 0 1 0 6.4 6.4l1.4-1.4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5z"/><path d="M14.5 6 18 9.5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 9.5A8 8 0 1 1 4 13"/><path d="M4.5 4.5v5h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h5l-1 8 8-11h-5z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+</svg>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="MindVault 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+        <rect width="64" height="64" rx="15" fill="url(#bm)"/>
+        <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+          <path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/>
+        </g>
+        <circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/>
+        <circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/>
+      </svg>
+      <span class="brand-text">MindVault<span class="brand-sub">思维仓</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#files">能力</a>
+      <a href="#workspace">界面</a>
+      <a href="#ai">AI</a>
+      <a href="#timeline">版本</a>
+    </nav>
+    <a class="nav-cta" href="#download">下载</a>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="章节导航">
+  <a href="#files" data-r="files"><span>文件</span></a>
+  <a href="#workspace" data-r="workspace"><span>工作台</span></a>
+  <a href="#rightclick" data-r="rightclick"><span>右键</span></a>
+  <a href="#search" data-r="search"><span>搜索</span></a>
+  <a href="#inspector" data-r="inspector"><span>检查器</span></a>
+  <a href="#views" data-r="views"><span>视图</span></a>
+  <a href="#batch" data-r="batch"><span>批量</span></a>
+  <a href="#ai" data-r="ai"><span>AI</span></a>
+  <a href="#themes" data-r="themes"><span>主题</span></a>
+  <a href="#privacy" data-r="privacy"><span>隐私</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="mesh mesh-a"></div>
+      <div class="mesh mesh-b"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-spot" id="heroSpot"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow reveal" data-reveal><span class="pill">v1.14.2</span> Windows 10 / 11 · 本地优先</p>
+      <h1 class="hero-title">
+        <span class="reveal" data-reveal style="--d:.04s">文件即节点。</span>
+        <span class="reveal grad-text" data-reveal style="--d:.1s">文件夹即结构。</span>
+      </h1>
+      <p class="hero-sub reveal" data-reveal style="--d:.16s">
+        把任意文件夹，变成一张会呼吸的思维导图。拖拽即移动，右键即操作，
+        <span class="nowrap"><kbd>Ctrl</kbd><kbd>K</kbd> 即找到</span>，AI 只读你给它的那一块。
+      </p>
+      <div class="hero-actions reveal" data-reveal style="--d:.22s">
+        <a class="btn btn-primary" href="#download">下载 Windows 版
+          <svg class="ico"><use href="#i-download"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#files">逐一看看 12 个能力</a>
+      </div>
+      <p class="hero-meta reveal" data-reveal style="--d:.28s">无需账号 · 无需导入 · 数据始终在本机</p>
+    </div>
+
+    <div class="hero-stage reveal" data-reveal style="--d:.34s">
+      <div class="hero-shot" id="heroShot">
+        <img src="assets/overview-light.webp" alt="MindVault 主界面：分类树、思维导图与右侧检查器" width="1968" height="1235" />
+        <div class="shot-shine" aria-hidden="true"></div>
+      </div>
+      <div class="float-card fc-a" aria-hidden="true">
+        <span class="fc-ico"><svg class="ico"><use href="#i-drag"/></svg></span>
+        <div><b>拖到文件夹</b><small>文件立即移动</small></div>
+      </div>
+      <div class="float-card fc-b" aria-hidden="true">
+        <span class="fc-ico"><svg class="ico"><use href="#i-search"/></svg></span>
+        <div><b>Ctrl K</b><small>搜穿文件名与正文</small></div>
+      </div>
+      <div class="float-card fc-c" aria-hidden="true">
+        <span class="fc-ico"><svg class="ico"><use href="#i-spark"/></svg></span>
+        <div><b>AI · 四种范围</b><small>发送前完整预览</small></div>
+      </div>
+      <div class="float-card fc-d" aria-hidden="true">
+        <span class="fc-ico"><svg class="ico"><use href="#i-lock"/></svg></span>
+        <div><b>AES-256-GCM</b><small>节点级加密</small></div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span>向下滚动，看它怎么工作</span>
+      <i class="scroll-line"></i>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>文件系统 <i class="sep"></i> 富文本备注 <i class="sep"></i> 看板 <i class="sep"></i> 甘特图 <i class="sep"></i> 全局搜索 <i class="sep"></i> DeepSeek <i class="sep"></i> 本地索引 <i class="sep"></i> 节点加密 <i class="sep"></i> 批量操作 <i class="sep"></i> 动态背景 <i class="sep"></i></span>
+      <span>文件系统 <i class="sep"></i> 富文本备注 <i class="sep"></i> 看板 <i class="sep"></i> 甘特图 <i class="sep"></i> 全局搜索 <i class="sep"></i> DeepSeek <i class="sep"></i> 本地索引 <i class="sep"></i> 节点加密 <i class="sep"></i> 批量操作 <i class="sep"></i> 动态背景 <i class="sep"></i></span>
+    </div>
+  </div>
+
+  <!-- ================= MANIFESTO ================= -->
+  <section class="manifesto">
+    <div class="container narrow">
+      <p class="kicker reveal" data-reveal>为什么是思维仓</p>
+      <p class="manifesto-text" id="manifestoText">不导入。不迁移。不锁定格式。你的文件夹本来就是结构，MindVault 只是让它第一次被看见。</p>
+      <div class="manifesto-row">
+        <div class="mr-item reveal" data-reveal>
+          <b>零学习成本</b>
+          <p>打开文件夹就开始工作，没有账号、没有向导、没有同步等待。</p>
+        </div>
+        <div class="mr-item reveal" data-reveal style="--d:.08s">
+          <b>零数据副本</b>
+          <p>编辑的就是磁盘上的文件；备注与元数据跟在仓库里一起走。</p>
+        </div>
+        <div class="mr-item reveal" data-reveal style="--d:.16s">
+          <b>零供应商锁定</b>
+          <p>开放格式，SQLite + 普通文件，复制文件夹即完成迁移。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat reveal" data-reveal>
+        <div class="stat-num"><span data-count="12">12</span></div>
+        <p>个能力章节</p>
+      </div>
+      <div class="stat reveal" data-reveal style="--d:.06s">
+        <div class="stat-num"><span data-count="15">15</span></div>
+        <p>页设置面板</p>
+      </div>
+      <div class="stat reveal" data-reveal style="--d:.12s">
+        <div class="stat-num"><span data-count="8">8</span></div>
+        <p>套动态背景</p>
+      </div>
+      <div class="stat reveal" data-reveal style="--d:.18s">
+        <div class="stat-num"><span data-count="0">0</span><i>%</i></div>
+        <p>内容上传云端</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 FILES / DND ================= -->
+  <section class="chapter chapter-dark" id="files">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">01</span>
+        <p class="chap-label">文件系统即数据源</p>
+        <h2 class="chap-title">拖过去，<br /><span class="grad-text">文件就真的过去了。</span></h2>
+        <p class="chap-sub">在分类树或画布上拖动节点，松手的一刻文件已经在磁盘上换了位置。树、画布、检查器同步刷新，外部程序的改动由 <code>fs.watch</code> 追回来。</p>
+      </header>
+
+      <div class="demo-window reveal" data-reveal id="dndDemo">
+        <div class="win-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="win-name">我的项目 — 思维仓</span>
+          <span class="win-tip" id="dndHint">拖动任意文件到另一个文件夹</span>
+        </div>
+        <div class="dnd-grid">
+          <div class="dnd-tree">
+            <div class="repo-line">
+              <span class="repo-badge">MV</span>
+              <div><b>我的项目</b><small>D:\Projects\座椅面套</small></div>
+              <span class="repo-live"><i></i>实时</span>
+            </div>
+            <div class="folders" id="dndFolders">
+              <section class="folder" data-folder="01 需求">
+                <div class="folder-head"><svg class="ico"><use href="#i-chevron"/></svg><svg class="ico fld"><use href="#i-folder"/></svg><b>01 需求</b><span class="count">2</span></div>
+                <div class="folder-list" data-list>
+                  <div class="file-row" data-file="需求清单.md"><svg class="ico"><use href="#i-file"/></svg><span>需求清单.md</span><em>进行中</em></div>
+                  <div class="file-row" data-file="会议纪要.md"><svg class="ico"><use href="#i-file"/></svg><span>会议纪要.md</span></div>
+                </div>
+              </section>
+              <section class="folder" data-folder="02 设计">
+                <div class="folder-head"><svg class="ico"><use href="#i-chevron"/></svg><svg class="ico fld"><use href="#i-folder"/></svg><b>02 设计</b><span class="count">1</span></div>
+                <div class="folder-list" data-list>
+                  <div class="file-row" data-file="造型方案.md"><svg class="ico"><use href="#i-file"/></svg><span>造型方案.md</span><em class="tag">设计</em></div>
+                </div>
+              </section>
+              <section class="folder" data-folder="03 开发">
+                <div class="folder-head"><svg class="ico"><use href="#i-chevron"/></svg><svg class="ico fld"><use href="#i-folder"/></svg><b>03 开发</b><span class="count">1</span></div>
+                <div class="folder-list" data-list>
+                  <div class="file-row" data-file="main.py"><svg class="ico"><use href="#i-file"/></svg><span>main.py</span></div>
+                </div>
+              </section>
+              <section class="folder" data-folder="04 测试">
+                <div class="folder-head"><svg class="ico"><use href="#i-chevron"/></svg><svg class="ico fld"><use href="#i-folder"/></svg><b>04 测试</b><span class="count">0</span></div>
+                <div class="folder-list" data-list>
+                  <div class="empty-drop">拖到这里</div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <aside class="dnd-log">
+            <div class="log-head"><span class="live"></span>磁盘事件<small>fs.watch</small></div>
+            <div class="log-body" id="dndLog"></div>
+            <div class="dnd-toast" id="dndToast" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="chip-row reveal" data-reveal>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>跨文件夹拖拽</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>外部改动自动同步</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>删除只标记缺失</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>元数据不丢</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 WORKSPACE ================= -->
+  <section class="chapter chapter-light" id="workspace">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">02</span>
+        <p class="chap-label">一个窗口，三种视角</p>
+        <h2 class="chap-title">左边是磁盘，<br />中间是<span class="grad-text">结构</span>。</h2>
+        <p class="chap-sub">分类树、思维导图、检查器同屏联动。滚动页面，镜头会带着你走一遍：从文件夹，到画布，再到这个节点的全部。</p>
+      </header>
+
+      <div class="tour-body">
+        <div class="tour-steps" id="tourSteps">
+          <article class="step is-active" data-step="0">
+            <span class="step-num">01</span>
+            <h3>分类树</h3>
+            <p>左侧就是你的磁盘。层级、文件数、状态一眼看清；拖动节点，文件真的会移动。</p>
+            <ul class="step-points">
+              <li>一键展开 / 收起层级</li>
+              <li>外部改动由 <code>fs.watch</code> 同步</li>
+            </ul>
+          </article>
+          <article class="step" data-step="1">
+            <span class="step-num">02</span>
+            <h3>思维导图</h3>
+            <p>同一批文件自动铺成画布。框选、多拖、连线，结构随想法一起生长。</p>
+            <ul class="step-points">
+              <li>文件夹与文件直接拖拽移动</li>
+              <li>节点可抑制、可加密、可被引用</li>
+            </ul>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step-num">03</span>
+            <h3>检查器</h3>
+            <p>备注、状态、标签、相关方、截止日期，都挂在这个节点上。改完自动落盘。</p>
+            <ul class="step-points">
+              <li>富文本 / Markdown 双向切换</li>
+              <li>备注保留最近 50 个历史版本</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tour-viewport" id="tourViewport">
+          <div class="tour-frame">
+            <img id="tourImg" src="assets/overview-light.webp" alt="MindVault 三栏界面局部" width="1968" height="1235" />
+          </div>
+          <div class="tour-theme" role="group" aria-label="界面主题">
+            <button type="button" class="is-on" data-theme="light" aria-pressed="true">亮色</button>
+            <button type="button" data-theme="dark" aria-pressed="false">暗色</button>
+          </div>
+          <div class="tour-label"><i class="dot"></i><span id="tourLabel">分类树</span></div>
+          <div class="tour-hint">滚动以移动镜头</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 RIGHT CLICK ================= -->
+  <section class="chapter chapter-dark" id="rightclick">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">03</span>
+        <p class="chap-label">右键即命令</p>
+        <h2 class="chap-title">右键，<br />就是<span class="grad-text">全部命令</span>。</h2>
+        <p class="chap-sub">新建 Word / Excel / PowerPoint / Markdown、用 AI 提问、复制到文件夹、加密、抑制、删除——全部在右键里，位置本身就是上下文。</p>
+      </header>
+
+      <div class="demo-window ctx-demo reveal" data-reveal id="ctxDemo">
+        <div class="win-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="win-name">任务看板 — 思维仓</span>
+          <span class="win-tip" id="ctxHint"><svg class="ico"><use href="#i-bolt"/></svg>在这个画布上右击试试</span>
+        </div>
+        <div class="ctx-stage" id="ctxStage">
+          <svg class="ctx-lines" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 210 C240 210 250 90 340 90" />
+            <path d="M150 210 C240 210 250 210 340 210" />
+            <path d="M150 210 C240 210 250 330 340 330" />
+            <path d="M470 90 C540 90 545 150 600 150" />
+            <path d="M470 330 C540 330 545 270 600 270" />
+          </svg>
+          <div class="ctx-node root" data-node="我的项目" style="--x:11%;--y:50%;">我的项目<span>12 项</span></div>
+          <div class="ctx-node folder" data-node="01 需求" style="--x:38%;--y:21%;">01 需求</div>
+          <div class="ctx-node folder" data-node="02 设计" style="--x:38%;--y:50%;">02 设计</div>
+          <div class="ctx-node folder" data-node="03 开发" style="--x:38%;--y:79%;">03 开发</div>
+          <div class="ctx-node file" data-node="项目.txt" style="--x:66%;--y:36%;">项目.txt</div>
+          <div class="ctx-node file" data-node="规格.md" style="--x:66%;--y:64%;">规格.md</div>
+          <div class="ctx-hint" id="ctxHintFloat">右击任意位置，或点这里演示</div>
+
+          <div class="ctx-menu" id="ctxMenu" role="menu" hidden>
+            <div class="ctx-title">项目.txt</div>
+            <div class="ctx-item has-sub" tabindex="0">
+              <svg class="ico"><use href="#i-plus"/></svg><span>新建文件</span><svg class="ico chev"><use href="#i-chevron"/></svg>
+              <div class="ctx-sub">
+                <button class="ctx-item" data-cmd="新建 Word 文档"><i class="ft w">W</i><span>Word 文档</span></button>
+                <button class="ctx-item" data-cmd="新建 PowerPoint"><i class="ft p">P</i><span>PowerPoint</span></button>
+                <button class="ctx-item" data-cmd="新建 Excel 表格"><i class="ft x">X</i><span>Excel 表格</span></button>
+                <button class="ctx-item" data-cmd="新建 Markdown"><i class="ft m">M</i><span>Markdown</span></button>
+                <button class="ctx-item" data-cmd="新建 TXT"><i class="ft t">T</i><span>TXT 文本</span></button>
+              </div>
+            </div>
+            <button class="ctx-item" data-cmd="用 AI 提问"><svg class="ico"><use href="#i-spark"/></svg><span>用 AI 提问</span></button>
+            <button class="ctx-item" data-cmd="打开方式"><svg class="ico"><use href="#i-arrow"/></svg><span>打开方式</span><svg class="ico chev"><use href="#i-chevron"/></svg></button>
+            <div class="ctx-sep"></div>
+            <button class="ctx-item" data-cmd="复制到文件夹…"><svg class="ico"><use href="#i-move"/></svg><span>复制到文件夹…</span></button>
+            <button class="ctx-item" data-cmd="重命名"><svg class="ico"><use href="#i-pen"/></svg><span>重命名</span></button>
+            <button class="ctx-item" data-cmd="加密此节点"><svg class="ico"><use href="#i-lock"/></svg><span>加密此节点</span></button>
+            <button class="ctx-item" data-cmd="抑制节点"><svg class="ico"><use href="#i-eye-off"/></svg><span>抑制节点</span></button>
+            <div class="ctx-sep"></div>
+            <button class="ctx-item danger" data-cmd="删除"><svg class="ico"><use href="#i-trash"/></svg><span>删除</span></button>
+          </div>
+          <div class="ctx-toast" id="ctxToast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="chip-row reveal" data-reveal>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>新建 Office 文件</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>AI 文档提问</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>多选批量命令</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>危险操作二次确认</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 SEARCH ================= -->
+  <section class="chapter chapter-light" id="search">
+    <div class="container split">
+      <div class="split-copy">
+        <header class="chap-head">
+          <span class="chap-no" aria-hidden="true">04</span>
+          <p class="chap-label">全局搜索</p>
+          <h2 class="chap-title"><kbd class="big-kbd">Ctrl</kbd> <kbd class="big-kbd">K</kbd><br /><span class="grad-text">一次搜穿所有内容。</span></h2>
+          <p class="chap-sub">文件名、备注、标签、相关方、甚至 Word / Excel / PPT / PDF 的正文，都在同一个输入框里。</p>
+          <ul class="feature-list">
+            <li><svg class="ico"><use href="#i-check"/></svg><span>三种范围：全部 / 文件名 / 备注 / 文件内容</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>最近 7 / 30 天过滤，结果一键定位</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>本地 SQLite FTS5 全文索引，零新增依赖</span></li>
+          </ul>
+        </header>
+      </div>
+
+      <div class="palette reveal" data-reveal id="searchDemo">
+        <div class="pal-head">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <span class="pal-input"><span id="searchText"></span><i class="caret"></i></span>
+          <kbd>ESC</kbd>
+        </div>
+        <div class="pal-scopes" id="searchScopes">
+          <button class="is-on" data-scope="全部">全部</button>
+          <button data-scope="文件名">文件名</button>
+          <button data-scope="备注">备注</button>
+          <button data-scope="标签">标签</button>
+          <button data-scope="正文">正文</button>
+        </div>
+        <div class="pal-results" id="searchResults"></div>
+        <div class="pal-foot">
+          <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+          <span><kbd>Enter</kbd> 打开</span>
+          <span class="pal-hint" id="searchHint">正在搜索整个仓库…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 INSPECTOR ================= -->
+  <section class="chapter chapter-tint" id="inspector">
+    <div class="container split reverse">
+      <div class="split-copy">
+        <header class="chap-head">
+          <span class="chap-no" aria-hidden="true">05</span>
+          <p class="chap-label">右侧检查器</p>
+          <h2 class="chap-title">右侧，<br />是一个节点的<span class="grad-text">全部</span>。</h2>
+          <p class="chap-sub">写备注、贴图片、改状态、加标签、挂相关方、设截止日期。预览、快照、历史、概览四个页签，把文件的过去和现在都放在手边。</p>
+          <ul class="feature-list">
+            <li><svg class="ico"><use href="#i-check"/></svg><span>富文本与 Markdown 双向切换，450 ms 自动保存</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>图片与附件落盘去重，重启后可访问</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>文件快照、操作历史、项目概览一屏可查</span></li>
+          </ul>
+        </header>
+      </div>
+
+      <div class="inspector reveal" data-reveal id="inspectorDemo">
+        <div class="ins-head">
+          <span class="ins-file"><svg class="ico"><use href="#i-file"/></svg></span>
+          <div class="ins-title"><b>项目.txt</b><small>D:\Projects\座椅面套\04 测试</small></div>
+          <button class="ins-dot" aria-label="更多"><svg class="ico"><use href="#i-more"/></svg></button>
+        </div>
+        <div class="ins-props">
+          <span class="prop"><i class="dot amber"></i>进行中</span>
+          <span class="prop"><svg class="ico"><use href="#i-clock"/></svg>12-10</span>
+          <span class="prop"><svg class="ico"><use href="#i-tag"/></svg>风险</span>
+          <span class="prop"><svg class="ico"><use href="#i-user"/></svg>张工</span>
+        </div>
+        <div class="ins-tabs" id="insTabs" role="tablist">
+          <button class="is-on" data-tab="note" role="tab">预览</button>
+          <button data-tab="snap" role="tab">快照</button>
+          <button data-tab="history" role="tab">历史</button>
+          <button data-tab="overview" role="tab">概览</button>
+        </div>
+
+        <div class="ins-panel is-on" data-panel="note">
+          <div class="note-toolbar">
+            <span><b>B</b></span><span><i>I</i></span><span>H1</span><span>H2</span><span>≡</span><span>☺</span><span>@</span>
+          </div>
+          <div class="note-body">
+            <p class="note-h">本周结论</p>
+            <p class="note-p">面料包覆在侧翼处出现 2 mm 回弹，已与供应商确认新批次。<span class="note-mark">待复测</span></p>
+            <div class="note-img"><span>IMG_2048.jpg</span></div>
+            <p class="note-p muted">附件已落盘 · SHA-256 去重 · 重启后可访问</p>
+          </div>
+          <div class="note-status"><span>已自动保存 · 12:04</span><span>86 字 · 第 3 行</span></div>
+        </div>
+
+        <div class="ins-panel" data-panel="snap">
+          <div class="snap-card">
+            <div><b>2026-11-25 19:57</b><small>184 B · 文件快照</small></div>
+            <button class="mini-btn"><svg class="ico"><use href="#i-restore"/></svg>恢复</button>
+          </div>
+          <div class="snap-card">
+            <div><b>2026-11-21 09:12</b><small>180 B · 文件快照</small></div>
+            <button class="mini-btn"><svg class="ico"><use href="#i-restore"/></svg>恢复</button>
+          </div>
+          <p class="panel-note">外部程序改了文件，这里还能找回上一版。</p>
+        </div>
+
+        <div class="ins-panel" data-panel="history">
+          <ul class="hist">
+            <li><i class="hist-dot"></i><span>修改状态</span><em>已完成 · 12:04</em></li>
+            <li><i class="hist-dot"></i><span>移动文件</span><em>04 测试 · 11:32</em></li>
+            <li><i class="hist-dot"></i><span>编辑备注</span><em>+126 字 · 10:18</em></li>
+            <li><i class="hist-dot"></i><span>添加相关方</span><em>张工 · 昨天</em></li>
+          </ul>
+          <p class="panel-note">每一次操作都能跳回当时的节点。</p>
+        </div>
+
+        <div class="ins-panel" data-panel="overview">
+          <div class="ov-cards">
+            <div><b>17</b><span>文件</span></div>
+            <div><b>19</b><span>文件夹</span></div>
+            <div><b>35 KB</b><span>总大小</span></div>
+          </div>
+          <div class="ov-row"><i class="dot green"></i>已完成<span>3</span></div>
+          <div class="ov-row"><i class="dot amber"></i>进行中<span>1</span></div>
+          <div class="ov-row"><i class="dot gray"></i>未开始<span>2</span></div>
+          <p class="panel-note">当前分支的汇总，随选择实时变化。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 VIEWS ================= -->
+  <section class="chapter chapter-light" id="views">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">06</span>
+        <p class="chap-label">一套数据，多种视图</p>
+        <h2 class="chap-title">同一批文件，<br /><span class="grad-text">三种看法。</span></h2>
+        <p class="chap-sub">导图看结构，看板看状态，甘特看时间。切换视图不会复制任何数据，状态与日期始终一致。</p>
+      </header>
+
+      <div class="views reveal" data-reveal id="viewsDemo">
+        <div class="views-tabs" role="tablist">
+          <button class="is-on" data-view="map" role="tab"><svg class="ico"><use href="#i-note"/></svg>导图</button>
+          <button data-view="kanban" role="tab"><svg class="ico"><use href="#i-board"/></svg>看板</button>
+          <button data-view="gantt" role="tab"><svg class="ico"><use href="#i-gantt"/></svg>甘特</button>
+        </div>
+        <div class="views-stage">
+          <figure class="view-shot is-on" data-shot="map">
+            <img src="assets/overview-light.webp" alt="导图视图" width="1968" height="1235" />
+            <figcaption>导图视图 · 拖拽即移动，框选即多选</figcaption>
+          </figure>
+          <figure class="view-shot" data-shot="kanban">
+            <img src="assets/kanban.webp" alt="看板视图：按标签分组、WIP 上限与依赖角标" width="1968" height="1235" />
+            <figcaption>看板 · 按状态 / 相关方 / 标签分组，列可显隐，WIP 超限变红</figcaption>
+          </figure>
+          <figure class="view-shot" data-shot="gantt">
+            <img src="assets/gantt.webp" alt="甘特视图：任务依赖与里程碑" width="1968" height="1235" />
+            <figcaption>甘特 · 前置依赖连线、里程碑基线、偏差天数</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="views-notes">
+        <div class="vn reveal" data-reveal>
+          <b>看板</b>
+          <p>三种分组、列显隐、WIP 上限；逾期与依赖直接标在卡片上。日历视图按截止日期自动排布。</p>
+        </div>
+        <div class="vn reveal" data-reveal style="--d:.07s">
+          <b>甘特</b>
+          <p>前置任务连线、环形依赖检测、被阻塞角标；里程碑可设基线并对比偏差。</p>
+        </div>
+        <div class="vn reveal" data-reveal style="--d:.14s">
+          <b>导图</b>
+          <p>文件夹与文件直接拖拽，框选多节点整组移动；节点可抑制、加密、被引用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 BATCH ================= -->
+  <section class="chapter chapter-dark" id="batch">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">07</span>
+        <p class="chap-label">批量与撤销</p>
+        <h2 class="chap-title">框选一片，<br />然后<span class="grad-text">一次改完</span>。</h2>
+        <p class="chap-sub">多选之后，状态、标签、相关方、截止日期、颜色、文件名都能一次改。每一步都可撤销，整批颜色也能一次还原。</p>
+      </header>
+
+      <div class="shot-frame reveal" data-reveal>
+        <img src="assets/batch.webp" alt="MindVault 批量操作：多选节点后批量设置状态、标签与颜色" width="1968" height="1235" />
+        <span class="anno anno-1">批量状态 · 标签 · 颜色</span>
+        <span class="anno anno-2">批量移动 / 重命名</span>
+        <span class="anno anno-3">删除可整批撤销</span>
+        <span class="anno anno-4">3 个节点被选中</span>
+      </div>
+
+      <div class="chip-row reveal" data-reveal>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>批量截止日期</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>批量相关方</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>批量重命名</span>
+        <span class="chip"><svg class="ico"><use href="#i-check"/></svg>Ctrl Z 整批还原</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 AI ================= -->
+  <section class="chapter chapter-ai" id="ai">
+    <div class="ai-glow" aria-hidden="true"></div>
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">08</span>
+        <p class="chap-label">DeepSeek · 可选接入</p>
+        <h2 class="chap-title">AI 只读<br /><span class="grad-text">你给它的那一块。</span></h2>
+        <p class="chap-sub">上下文来自你的节点、备注与相关方。你决定给多少，AI 才能看到多少；点击发送之前，每一个字符都能预览。</p>
+      </header>
+
+      <div class="ai-grid">
+        <div class="ai-panel reveal" data-reveal id="aiPanel">
+          <div class="ai-head">
+            <span class="ai-logo"><i></i></span>
+            <div><b>DeepSeek 助手</b><small>mindvault · deepseek-chat</small></div>
+            <span class="ai-state"><i></i>本地上下文</span>
+          </div>
+          <div class="ai-scopes">
+            <span class="on">当前分支</span><span>当前节点</span><span>选中节点</span><span>整个仓库</span>
+          </div>
+          <div class="ai-ctx">12 节点 · 8 备注 · 3 标签 · 2 相关方 <b>发送前预览</b></div>
+          <div class="ai-chat">
+            <div class="bubble user">把「04 测试」里逾期的任务整理成周报，并标出被阻塞的原因。</div>
+            <div class="bubble ai">
+              <span class="typing"><i></i><i></i><i></i></span>
+              <div class="ai-lines">
+                <p class="ai-h">本周进展</p>
+                <p>· 逾期 2 项，集中在测试阶段。</p>
+                <p>· 「项目.txt」缺前置任务，建议标记为受阻。</p>
+                <p class="ai-h">下周建议</p>
+                <p>· 先解除阻塞，再把 WIP 上限维持在 2。</p>
+                <div class="ai-cites"><span>#项目.txt</span><span>#逾期A.txt</span><span>#04 测试</span></div>
+              </div>
+            </div>
+            <div class="ai-actions"><span>追加到备注</span><span>存为子节点</span><span>重新生成</span></div>
+          </div>
+          <div class="ai-input"><span>用一句话描述你想做什么…</span><kbd>Enter</kbd></div>
+          <div class="ai-preview"><span class="dot green"></span>已选 12 节点 / 8 备注，发送前可逐项查看</div>
+        </div>
+
+        <div class="ai-side">
+          <div class="scope-card reveal" data-reveal><b>当前节点</b><p>只发送这一个节点的备注与元数据。</p><span>1 节点 · 1 备注</span></div>
+          <div class="scope-card reveal" data-reveal style="--d:.06s"><b>当前分支</b><p>发送它的父级与全部子节点，保留结构。</p><span>12 节点 · 8 备注</span></div>
+          <div class="scope-card reveal" data-reveal style="--d:.12s"><b>选中节点</b><p>框选多少就发送多少，适合批量整理。</p><span>4 节点 · 3 备注</span></div>
+          <div class="scope-card reveal" data-reveal style="--d:.18s"><b>整个仓库</b><p>把仓库当成一份资料，适合全局问答。</p><span>36 节点 · 18 文件</span></div>
+        </div>
+      </div>
+
+      <div class="ai-principles">
+        <div class="ap reveal" data-reveal><span>01</span><div><b>发送前完整预览</b><p>点击发送之前，确知哪些内容会离开本机。</p></div></div>
+        <div class="ap reveal" data-reveal style="--d:.06s"><span>02</span><div><b>回答直接落成节点</b><p>追加备注、另存子文件、批量改动整批撤销。</p></div></div>
+        <div class="ap reveal" data-reveal style="--d:.12s"><span>03</span><div><b>Key 不出本机</b><p>API Key 由 Windows DPAPI 加密保管。</p></div></div>
+        <div class="ap reveal" data-reveal style="--d:.18s"><span>04</span><div><b>可选、可关闭</b><p>不配置 Key 时，AI 入口完全不出现。</p></div></div>
+      </div>
+
+      <figure class="ai-real reveal" data-reveal>
+        <img src="assets/ai-room.webp" alt="MindVault v1.14.1 真实 AI 面板：范围选择、上下文预览与操作模式" width="2562" height="1393" />
+        <figcaption>真实界面 · v1.14.1：范围切换、发送前预览、回答转为子节点</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 09 RELATIONS ================= -->
+  <section class="chapter chapter-light" id="relations">
+    <div class="container split">
+      <div class="split-copy">
+        <header class="chap-head">
+          <span class="chap-no" aria-hidden="true">09</span>
+          <p class="chap-label">引用与关系</p>
+          <h2 class="chap-title rel-title">节点之间，<br />还有<span class="grad-text">第二张网</span>。</h2>
+          <p class="chap-sub">除了父子结构，文件之间还能互相引用。双链、反向链接、关联关系图，让“这个需求影响了谁”一眼可见。</p>
+          <ul class="feature-list">
+            <li><svg class="ico"><use href="#i-check"/></svg><span>输入 <code>[[节点名]]</code> 建立双链</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>反向链接自动汇总，引用列表可全选定位</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span>关联关系图展示跨文件夹的引用网络</span></li>
+          </ul>
+        </header>
+      </div>
+
+      <div class="rel-map reveal" data-reveal aria-label="节点引用关系示意">
+        <div class="rel-center">项目概览.md</div>
+        <div class="rel-node rn-1"><span>需求清单.md</span><em>被引用 3 次</em></div>
+        <div class="rel-node rn-2"><span>造型方案.md</span><em>引用 2 个节点</em></div>
+        <div class="rel-node rn-3"><span>测试用例.md</span><em>反向链接</em></div>
+        <div class="rel-node rn-4"><span>张工</span><em>相关方</em></div>
+        <svg class="rel-lines" viewBox="0 0 600 420" aria-hidden="true">
+          <path d="M300 210 C220 210 210 90 120 90" />
+          <path d="M300 210 C380 210 390 90 490 90" />
+          <path d="M300 210 C210 210 210 330 110 330" />
+          <path d="M300 210 C400 210 400 330 500 330" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10 THEMES ================= -->
+  <section class="chapter chapter-dark" id="themes">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">10</span>
+        <p class="chap-label">主题、背景与字体</p>
+        <h2 class="chap-title">把工作台，<br />换成<span class="grad-text">你的心情</span>。</h2>
+        <p class="chap-sub">三套主题、八套动态背景、十二种字体。背景是自研着色器与 Canvas 绘制，持续流动，节点操作时还会回应涟漪。</p>
+      </header>
+
+      <div class="theme-stage reveal" data-reveal id="themeStage">
+        <div class="theme-win" id="themeWin" data-bg="0">
+          <div class="tw-bar"><i></i><i></i><i></i><span>思维仓 · 主题预览</span></div>
+          <div class="tw-body">
+            <div class="tw-side"><b>我的项目</b><span>01 需求</span><span>02 设计</span><span class="on">03 开发</span><span>04 测试</span></div>
+            <div class="tw-canvas">
+              <div class="tw-node root">我的项目</div>
+              <div class="tw-node n1">需求</div>
+              <div class="tw-node n2">设计</div>
+              <div class="tw-node n3">开发</div>
+              <svg class="tw-lines" viewBox="0 0 400 240" preserveAspectRatio="none"><path d="M70 120 C150 120 150 50 240 50"/><path d="M70 120 C150 120 150 120 240 120"/><path d="M70 120 C150 120 150 190 240 190"/></svg>
+            </div>
+          </div>
+          <div class="tw-caption" id="themeName">纯色（默认）</div>
+        </div>
+
+        <div class="swatches" id="swatches" role="group" aria-label="选择背景">
+          <button class="sw is-on" data-bg="0"><i class="bg-0"></i><span>纯色</span></button>
+          <button class="sw" data-bg="1"><i class="bg-1"></i><span>水波纹</span></button>
+          <button class="sw" data-bg="2"><i class="bg-2"></i><span>粒子网络</span></button>
+          <button class="sw" data-bg="3"><i class="bg-3"></i><span>极光流动</span></button>
+          <button class="sw" data-bg="4"><i class="bg-4"></i><span>层叠波浪</span></button>
+          <button class="sw" data-bg="5"><i class="bg-5"></i><span>星空</span></button>
+          <button class="sw" data-bg="6"><i class="bg-6"></i><span>渐变网格</span></button>
+          <button class="sw" data-bg="7"><i class="bg-7"></i><span>光斑散景</span></button>
+        </div>
+      </div>
+
+      <div class="theme-facts">
+        <div class="tf reveal" data-reveal><b>3</b><p>套主题：雾蓝玻璃 / 暖砂米白 / 深海紫夜</p></div>
+        <div class="tf reveal" data-reveal style="--d:.06s"><b>12</b><p>种节点与备注字体，含楷体与手写体</p></div>
+        <div class="tf reveal" data-reveal style="--d:.12s"><b>高 / 均衡 / 低</b><p>三档画质，兼顾流畅与省电</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11 EXPORT ================= -->
+  <section class="chapter chapter-light" id="export">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">11</span>
+        <p class="chap-label">导出与加密</p>
+        <h2 class="chap-title">带走，<br />或者<span class="grad-text">锁上</span>。</h2>
+        <p class="chap-sub">整张导图、选中的分支、一份备注，都能变成别人打得开的文件；敏感节点则用 AES-256-GCM 加密，只在本机解密。</p>
+      </header>
+
+      <div class="export-grid">
+        <div class="export-card reveal" data-reveal>
+          <h3>导出</h3>
+          <p>结构完整保留，图片自动嵌入。备注还能单独导出 HTML 与 Word。</p>
+          <div class="format-row">
+            <span class="fmt png">PNG</span>
+            <span class="fmt svg">SVG</span>
+            <span class="fmt pdf">PDF</span>
+            <span class="fmt docx">DOCX</span>
+            <span class="fmt md">MD</span>
+            <span class="fmt html">HTML</span>
+          </div>
+        </div>
+        <div class="export-card dark reveal" data-reveal style="--d:.08s">
+          <h3>加密</h3>
+          <p>节点与文件夹 AES-256-GCM；API Key 交给 Windows DPAPI，明文永不落盘。</p>
+          <div class="lock-visual" aria-hidden="true">
+            <span class="blur-line w1"></span><span class="blur-line w2"></span><span class="blur-line w3"></span>
+            <svg class="ico lock-ico"><use href="#i-lock"/></svg>
+          </div>
+        </div>
+        <div class="export-card reveal" data-reveal style="--d:.16s">
+          <h3>带走</h3>
+          <p>元数据可导出为 <code>.mindrepo</code>，连附件一起；导入前自动备份。</p>
+          <div class="portable">
+            <div class="usb"><span>MindVault</span><small>便携版 · 文件夹即安装</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12 PRIVACY ================= -->
+  <section class="chapter chapter-dark" id="privacy">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">12</span>
+        <p class="chap-label">本地优先</p>
+        <h2 class="chap-title">数据没有<br /><span class="grad-text">离开过这台电脑。</span></h2>
+        <p class="chap-sub">没有账号，没有同步服务器。元数据存于自带 SQLite，附件落盘在仓库 <code>files/</code>；扫描件识别与语义检索也全部离线。</p>
+      </header>
+
+      <div class="big-stats">
+        <div class="bs reveal" data-reveal><b>0</b><span>条内容上传云端</span></div>
+        <div class="bs reveal" data-reveal style="--d:.07s"><b>100<i>%</i></b><span>数据留在本机</span></div>
+        <div class="bs reveal" data-reveal style="--d:.14s"><b>离线</b><span>OCR 与语义检索</span></div>
+        <div class="bs reveal" data-reveal style="--d:.21s"><b>AES-256</b><span>节点级加密</span></div>
+      </div>
+
+      <div class="privacy-list">
+        <div class="pl reveal" data-reveal><svg class="ico"><use href="#i-check"/></svg><div><b>每日数据库备份</b><p>出错也能回到昨天。</p></div></div>
+        <div class="pl reveal" data-reveal style="--d:.06s"><svg class="ico"><use href="#i-check"/></svg><div><b>回收站与操作历史</b><p>删除不慌，操作可追溯。</p></div></div>
+        <div class="pl reveal" data-reveal style="--d:.12s"><svg class="ico"><use href="#i-check"/></svg><div><b>复制文件夹即迁移</b><p>换电脑不用导出向导。</p></div></div>
+        <div class="pl reveal" data-reveal style="--d:.18s"><svg class="ico"><use href="#i-check"/></svg><div><b>源码可查，个人非商业使用</b><p>没有会员到期，没有暗箱。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="chapter chapter-light" id="timeline">
+    <div class="container">
+      <header class="chap-head">
+        <span class="chap-no" aria-hidden="true">13</span>
+        <p class="chap-label">版本脉络</p>
+        <h2 class="chap-title">一年，<span class="grad-text">十四次版本</span>。</h2>
+        <p class="chap-sub">从第一版的三栏工作台，到今天的 OCR、语义检索与 AI 日报。每个版本都只做一件事：让文件夹更好用。</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.1</span>
+          <div><b>从打开到可用</b><p>分类树层级、框选多节点、撤销重做、截止提醒、附件管理、节点引用。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.2</span>
+          <div><b>AI 学会看上下文</b><p>范围跟随选择；回答可追加备注、存为子文件；命令面板与快速打开。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.3</span>
+          <div><b>节点抑制与便携化</b><p>抑制节点、元数据导出导入、免安装便携版。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.4 – v1.6</span>
+          <div><b>细节开始长得像产品</b><p>相关方排序、备注搜索替换、模板库、双链与反向链接、三套主题。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.7 – v1.9</span>
+          <div><b>视图与搜索成型</b><p>表格工具栏、全文搜索、看板与日历、AES-256 加密、批量重命名。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.11 – v1.13</span>
+          <div><b>背景引擎与大批量</b><p>八套动态背景、WIP 分组看板、列显隐、自动抑制、AI 文档提问。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.14.1</span>
+          <div><b>把项目管理装进来</b><p>AI 日报 / 周报、任务依赖与甘特、扫描件 OCR、本地语义检索、节点计时。</p></div>
+        </li>
+        <li class="tl reveal" data-reveal>
+          <span class="tl-ver">v1.14.2</span>
+          <div><b>设置界面重组</b><p>15 页设置按「个性化 / 工作区 / 内容 / 系统」重组，功能块改为独立卡片。</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="dl" id="download">
+    <div class="dl-glow" aria-hidden="true"></div>
+    <div class="container">
+      <header class="dl-head">
+        <p class="kicker light reveal" data-reveal>现在开始</p>
+        <h2 class="dl-title reveal" data-reveal>把文件夹，<br />交给 <span class="grad-text">MindVault</span>。</h2>
+        <p class="dl-sub reveal" data-reveal>Windows 10 / 11 · x64 · v1.14.2 · 约 120 MB</p>
+      </header>
+
+      <div class="dl-cards">
+        <article class="dl-card primary reveal" data-reveal>
+          <span class="dl-badge">推荐</span>
+          <h3>安装版</h3>
+          <p>双击安装，创建桌面与开始菜单快捷方式。默认装在 <code>D:\software\tools\MindVault</code>，无 D 盘则回退到用户目录。</p>
+          <ul>
+            <li>自动创建快捷方式</li>
+            <li>支持后续版本覆盖升级</li>
+            <li>数据保存在你选择的仓库目录</li>
+          </ul>
+          <a class="btn btn-primary wide" href="https://github.com/luo882/mindvault-site/releases/download/v1.14.2/MindVault-1.14.2-Setup.exe">下载安装版
+            <svg class="ico"><use href="#i-download"/></svg>
+          </a>
+          <p class="fine">安装包未做商业代码签名，SmartScreen 提示时选择“仍要运行”。</p>
+        </article>
+
+        <article class="dl-card reveal" data-reveal style="--d:.08s">
+          <span class="dl-badge ghost">免安装</span>
+          <h3>便携版</h3>
+          <p>解压即用，设置保存在同目录 <code>MindVaultData</code>。整个文件夹复制走，就是完整的迁移。</p>
+          <ul>
+            <li>不写注册表，不污染系统</li>
+            <li>可放在 U 盘随身携带</li>
+            <li>适合多版本并存测试</li>
+          </ul>
+          <a class="btn btn-ghost wide" href="https://github.com/luo882/mindvault-site/releases">查看 Releases
+            <svg class="ico"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="fine">注意：不能只复制 exe，需复制整个文件夹。</p>
+        </article>
+      </div>
+
+      <p class="dl-license reveal" data-reveal>
+        仅供个人使用，禁止任何商业用途。如需商业授权，请先联系作者。
+        <span>Personal use only. Commercial use is prohibited.</span>
+      </p>
+
+      <div class="dl-links reveal" data-reveal>
+        <a href="downloads/release-notes.md">版本说明</a>
+        <a href="downloads/SHA256.txt">SHA256 校验</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark small" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#1c1c1e"/>
+        <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+          <path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/>
+        </g>
+        <circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/>
+        <circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/>
+      </svg>
+      <p>MindVault 思维仓<br /><span>本地优先的思维导图管理器</span></p>
+    </div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="#files">能力</a>
+      <a href="#workspace">界面</a>
+      <a href="#ai">AI</a>
+      <a href="#timeline">版本</a>
+      <a href="#download">下载</a>
+    </nav>
+    <div class="footer-meta">
+      <p class="foot-notice">仅供个人使用 · 禁止商业用途</p>
+      <p>v1.14.2 · 个人使用许可</p>
+      <p>© 2026 MindVault</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
