@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>案例：XX软件研发项目 — MindVault 思维仓</title>
+<meta name="description" content="MindVault 演示案例：XX软件研发项目。125 个节点、15 个一级文件夹、76 个文件，覆盖软件研发全生命周期；另含 v1.33 新功能实拍：手机扫码快传、收集箱、备注斜杠命令、@ 提及与引用、任务汇总。" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%236C9CFF'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C9CFF"/><stop offset="1" stop-color="#B36BFF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
+      <span class="brand-name">MindVault <span class="brand-sub">思维仓</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="case.html" class="on">案例</a>
+      <a href="download.html">下载与购买</a>
+    </nav>
+    <a class="nav-cta" href="download.html">¥99 限时购买</a>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero">
+    <div class="hero-glow g1" aria-hidden="true"></div>
+    <div class="hero-glow g2" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow" data-reveal><b>真实案例</b> · 演示仓库</p>
+      <h1 data-reveal style="--d:.05s;font-size:clamp(40px,6.4vw,84px);line-height:1.05;letter-spacing:-.045em;font-weight:600">XX软件研发项目</h1>
+      <p class="hero-sub" data-reveal style="--d:.1s">模拟 XX SaaS 客户服务系统的研发全生命周期：从立项、需求、设计、开发、测试到交付与复盘，全部装进一个文件夹仓库。</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="stats" data-reveal>
+        <div class="stat"><b data-count="125">125</b><span>节点总数</span></div>
+        <div class="stat"><b data-count="15">15</b><span>一级文件夹</span></div>
+        <div class="stat"><b data-count="76">76</b><span>文件（含 13 个 Office 文档）</span></div>
+        <div class="stat"><b data-count="26">26</b><span>备注双链引用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新功能实拍：手机快传 + 手机伴侣 -->
+  <section class="section tight" id="newflow">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker" data-reveal>v1.33 新功能实拍</p>
+        <h2 class="section-title" data-reveal style="--d:.05s">手机扫一扫，<br /><span class="grad-text">照片文件直接到电脑。</span></h2>
+        <p class="section-sub" data-reveal style="--d:.1s">电脑出示二维码 → 手机扫码即连 → 文字、照片、文件直达「收集箱」。手机端免装 App，浏览器打开即用；鼠标移到截图上可放大细看，点击全屏。</p>
+      </div>
+      <div class="flow-grid">
+        <div data-reveal>
+          <div class="shot-frame"><img src="assets/shot-lan-qr.webp" alt="电脑端手机收集：扫码配对窗口，二维码与 6 位一次性配对码 892470" loading="lazy" data-zoom data-lightbox data-caption="① 电脑端：设置 → 手机收集 → 显示配对二维码。6 位一次性配对码 5 分钟有效，同一 Wi-Fi 局域网直连，不经过任何云服务器。" /></div>
+          <p class="shot-caption">① 电脑出示二维码 + 6 位一次性配对码</p>
+        </div>
+        <div class="phone-trio" data-reveal style="--d:.08s">
+          <figure>
+            <div class="phone-frame"><img src="assets/shot-phone-pair.webp" alt="手机端配对页：输入 6 位配对码，连接电脑" loading="lazy" data-lightbox data-caption="② 手机扫码或输入 6 位配对码，一键连接电脑（免安装 App）" /></div>
+            <figcaption>② 扫码配对</figcaption>
+          </figure>
+          <figure>
+            <div class="phone-frame"><img src="assets/shot-phone-image.webp" alt="手机端收集页：文字速记、拍照收集、相册图片、上传文件" loading="lazy" data-lightbox data-caption="③ 已连接电脑：文字速记、拍照收集、相册图片、上传文件，默认收进「收集箱」" /></div>
+            <figcaption>③ 一键发送</figcaption>
+          </figure>
+          <figure>
+            <div class="phone-frame"><img src="assets/shot-phone-file.webp" alt="手机端上传文件到电脑收集箱" loading="lazy" data-lightbox data-caption="④ 文件也能传：上传后提示「已收集 1 个文件到『收集箱』」" /></div>
+            <figcaption>④ 直达收集箱</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="flow-note" data-reveal>
+        <div class="shot-frame"><img src="assets/shot-inbox.webp" alt="电脑端画布：收集箱节点下出现手机发来的照片、文字与文件三项" loading="lazy" data-zoom data-lightbox data-caption="⑤ 回到电脑：照片、文字、文件三项已经出现在画布「收集箱」节点下（演示仓库「汽车座椅面套开发项目」）" /></div>
+        <p class="shot-caption">⑤ 电脑端「收集箱」：手机发的三项，几秒内就在画布上等着你（演示仓库「汽车座椅面套开发项目」）</p>
+      </div>
+      <p class="case-note">手机端截图：真实局域网收集网页版（390×844 竖屏）；安卓也可安装「手机伴侣」App，体验相同。</p>
+    </div>
+  </section>
+
+  <!-- 界面一览 -->
+  <section class="section tight" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker" data-reveal>界面一览</p>
+        <h2 class="section-title" data-reveal style="--d:.05s">同一个仓库，<span class="dim">不同视角。</span></h2>
+        <p class="section-sub" data-reveal style="--d:.1s">鼠标移到截图上可放大细看，点击任意截图全屏查看，全屏时可用 ← → 键切换。</p>
+      </div>
+      <div class="case-gallery">
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-map.webp" alt="导图视图：XX软件研发项目 15 个一级文件夹" data-lightbox data-caption="导图：15 个一级文件夹、125 个节点，含版本组与自定义连线" loading="lazy" />
+          <figcaption><b>导图</b>15 个一级文件夹在画布上铺开</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-kanban.webp" alt="看板视图：按状态分列，卡片显示截止日期与负责人" data-lightbox data-caption="看板：已完成 26 / 进行中 41 / 未开始 42 / 待定 1 / 受阻 1" loading="lazy" />
+          <figcaption><b>看板</b>按状态分列，卡片带截止日期、标签与负责人</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-gantt.webp" alt="甘特视图：任务依赖、里程碑与逾期标记" data-lightbox data-caption="甘特：15 条前置依赖、4 个里程碑、基线对比与逾期红色标记" loading="lazy" />
+          <figcaption><b>甘特</b>15 条前置依赖、4 个里程碑</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-calendar.webp" alt="日历视图：按截止日期排布任务" data-lightbox data-caption="日历：按截止日期自动排布，拖到某天即可改期" loading="lazy" />
+          <figcaption><b>日历</b>按截止日期自动排布</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-presentation.webp" alt="全屏演示：01 需求分析分支逐级展开" data-lightbox data-caption="全屏演示：大字标题按层级逐级展开，Space 下一层、Esc 退出" loading="lazy" />
+          <figcaption><b>全屏演示</b>01 需求分析分支逐级展开</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-inspector.webp" alt="检查器与版本组：需求规格说明书 3 个版本" data-lightbox data-caption="检查器：版本组_需求规格说明书（v1.0 / v2.0 / 最终稿）与备注" loading="lazy" />
+          <figcaption><b>检查器</b>版本组与备注，一屏掌握节点全部</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-slash-menu.webp" alt="备注斜杠命令：输入 / 弹出基础块 10 项与引用组" data-lightbox data-caption="斜杠命令：备注里另起一行敲 /，弹出待办、表格、图片、附件、分割线、标题、列表、引用、代码块 10 个基础块 + 引用组" loading="lazy" />
+          <figcaption><b>斜杠命令</b>敲 / 弹出基础块 10 项 + 引用组</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-slash-inserted.webp" alt="斜杠插入后的备注：引用块、蓝色双链、勾选清单" data-lightbox data-caption="回车即插：引用块、蓝色 [[双链]]、勾选清单与表格，写完就是标准格式" loading="lazy" />
+          <figcaption><b>回车即插</b>引用块、蓝色 [[双链]]、勾选清单</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-mention-menu.webp" alt="@ 提及：自动列出节点、相关方候选" data-lightbox data-caption="@ 提及：敲 @ 列出节点与相关方，节点插入 [[双链]]、同事插入 @姓名、标签插入 #标签" loading="lazy" />
+          <figcaption><b>@ 提及</b>节点、相关方、标签一起列出来</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-note-quote.webp" alt="引用块：摘录会议纪要与出处" data-lightbox data-caption="引用块：摘录「需求评审通过 28 条，2 条待造型与结构联合确认。——《项目周例会纪要（12 月）》」" loading="lazy" />
+          <figcaption><b>引用块</b>摘录会议纪要与出处，标得清清楚楚</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-jump.webp" alt="点击蓝色双链跳到目标文件并展开定位，出现 ← 返回按钮" data-lightbox data-caption="双链跳转：点一下蓝色双链，立刻跳到目标文件并展开定位；点「← 返回」回到刚才的备注" loading="lazy" />
+          <figcaption><b>双链跳转</b>点一下跳过去，一键返回</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-backlinks.webp" alt="双链与反向链接面板：出链 3、反向链接 1" data-lightbox data-caption="双链与反向链接面板：出链 3、反向链接 1 —— 谁引用了这篇一目了然" loading="lazy" />
+          <figcaption><b>反向链接</b>谁引用了这篇，一目了然</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal>
+          <img src="assets/shot-task-summary.webp" alt="任务汇总：所有备注中的未完成清单集中列出，并标注来源文件" data-lightbox data-caption="任务汇总：备注里所有未完成的 - [ ] 自动收拢到任务清单，每条标注来源文件" loading="lazy" />
+          <figcaption><b>任务汇总</b>备注里的待办自动汇总，一条不漏</figcaption>
+        </figure>
+        <figure class="gallery-item" data-reveal style="--d:.05s">
+          <img src="assets/shot-inbox.webp" alt="收集箱：手机发来的照片、文字、文件出现在画布" data-lightbox data-caption="收集箱：手机发的照片、文字、文件几秒内出现在电脑端「收集箱」节点下" loading="lazy" />
+          <figcaption><b>收集箱</b>手机发的三项，电脑画布马上看到</figcaption>
+        </figure>
+      </div>
+      <p class="case-note">演示数据为示例，不对应真实客户；仓库包含 13 个可由 Office / WPS 直接打开的空白文档。新功能截图来自 v1.33.3 真实程序。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="row-copy" data-reveal>
+          <p class="kicker">案例拆解</p>
+          <h3>从立项到验收，<br />一条线串起来。</h3>
+          <p>演示仓库按真实软件项目阶段组织：立项材料、需求调研、版本组、架构与开发、测试、部署、交付、培训与复盘。每个节点都设置了状态、基线开始日期、截止日期、1–3 个标签、1–2 位负责人与备注。</p>
+          <ul class="points">
+            <li>状态：已完成 / 进行中 / 评审中 / 未开始 / 待定 / 受阻</li>
+            <li>备注升级：敲 <b>/</b> 插待办、表格、引用；敲 <b>@</b> 提及节点、同事、标签</li>
+            <li>待办联动：备注里的 <code>- [ ]</code> 自动汇总到任务清单，并标注来源文件</li>
+            <li>跳转返回：点蓝色 <b>[[双链]]</b> 跳转定位，<b>← 返回</b> 回到原备注；反向链接面板查看引用关系</li>
+            <li>手机联动：扫码快传 → 收集箱 → 拖进文件夹，就成了项目里的正式资料</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <ol class="timeline">
+            <li><b>00 项目立项与章程</b><span>立项材料、会议纪要、项目启动会</span></li>
+            <li><b>01 需求分析 · 02 产品设计 · 03 UI-UX</b><span>调研记录、需求规格说明书（3 个版本）、原型与视觉规范</span></li>
+            <li><b>04 技术架构 · 05 前端 · 06 后端 · 07 数据库</b><span>架构方案、组件与页面、服务与任务队列、表结构与接口文档</span></li>
+            <li><b>08 测试与质量 · 09 部署与运维</b><span>测试计划与执行、部署配置、监控运维</span></li>
+            <li><b>10 文档与交付 · 11 培训 · 12 项目管理 · 13 风险 · 14 复盘</b><span>用户文档、验收材料、周报、里程碑、风险与复盘总结</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker" data-reveal>数据一览</p>
+        <h2 class="section-title" data-reveal style="--d:.05s">不只是一个导图，<br /><span class="dim">而是一个项目。</span></h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" data-reveal><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5H20v9l-8.5 8.5L3.5 13z"/><circle cx="16" cy="8" r="1.3"/></svg></div><h3>11 个标签</h3><p>高优先级、需求、设计、架构、前端、后端、测试、文档、运维、风险、交付。</p></div>
+        <div class="card" data-reveal style="--d:.05s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.3-6 7-6s6.2 2 7 6"/></svg></div><h3>8 位负责人</h3><p>项目经理、产品、UI/UX、架构、前端、后端、测试、运维/交付。</p></div>
+        <div class="card" data-reveal style="--d:.1s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 1 0-6.4-6.4L11.2 6"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.6 2.6a4.5 4.5 0 1 0 6.4 6.4l1.4-1.4"/></svg></div><h3>26 条双链</h3><p>来自 8 个节点的备注，支持 [[双链]] 输入补全与返回上一备注。</p></div>
+        <div class="card" data-reveal><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6.5h9M4 12h13M4 17.5h6"/></svg></div><h3>15 条前置依赖</h3><p>覆盖需求 → 产品 → 设计 → 架构 → 前端/后端 → 数据库 → 测试 → 部署 → 交付 → 验收。</p></div>
+        <div class="card" data-reveal style="--d:.05s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.2 9l5.8 1.5-4.3 3.8.8 5.7L12 17.3 7.5 20l.8-5.7L4 10.5 9.8 9z"/></svg></div><h3>4 个里程碑</h3><p>需求冻结、架构评审、上线交付、项目验收，支持基线对比与偏差天数。</p></div>
+        <div class="card" data-reveal style="--d:.1s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 4 8l8 4 8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div><h3>版本组与 2 条自定义连线</h3><p>需求规格说明书含 v1.0 / v2.0 / 最终稿；自定义连线「需求基线」「联调测试」。</p></div>
+        <div class="card" data-reveal><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/><path d="M4 8.5c1-.8 2-.8 3 0M17 8.5c1-.8 2-.8 3 0M4 12c1-.8 2-.8 3 0M17 12c1-.8 2-.8 3 0"/></svg></div><h3>手机收集 → 收集箱</h3><p>手机扫码免安装，文字、照片、文件直传电脑「收集箱」，局域网直连不经过云服务器。</p></div>
+        <div class="card" data-reveal style="--d:.05s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8.5 8.5 12 15M15.5 8.5l-7 6"/></svg></div><h3>备注斜杠命令</h3><p>敲 / 插入待办、表格、图片、附件、引用、代码块等 10 个基础块与引用组；敲 @ 提及节点、同事、标签。</p></div>
+        <div class="card" data-reveal style="--d:.1s"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14M5 12h14M5 19.5h8"/><path d="m16 17 2.4 2.4L22 15.8"/></svg></div><h3>任务汇总与反向链接</h3><p>待办自动汇总到任务清单并标注来源；双链面板看出链 / 反向链接，谁引用了这篇清清楚楚。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="container">
+      <div class="price-big" data-reveal>¥99<small>限时体验价</small><s class="price-was">¥128</s></div>
+      <p class="price-title" data-reveal style="--d:.05s">12 月 24 日前 ¥99，之后恢复 ¥128 永久买断。</p>
+      <p class="price-sub" data-reveal style="--d:.08s">含终身免费软件升级 · 7 天全功能试用 · 距恢复 ¥128 还有
+        <span class="countdown" data-countdown="2026-12-24T23:59:59+08:00"><b data-cd-d>0</b><i>天</i><b data-cd-h>00</b><i>时</i><b data-cd-m>00</b><i>分</i><b data-cd-s>00</b><i>秒</i></span>
+      </p>
+      <div class="hero-actions" style="margin-top:26px" data-reveal>
+        <a class="btn btn-primary magnet" href="download.html">下载安装版</a>
+        <a class="btn btn-outline magnet" href="features.html">查看全部功能</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1d1d1f"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
+          MindVault 思维仓
+        </div>
+        <p>本地优先的文件系统思维导图管理器。<br />Windows 10 / 11 x64 · v1.33.3</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="case.html">案例</a>
+        <a href="download.html">下载与购买</a>
+        <a href="downloads/版本说明.md">版本说明</a>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <a href="legal/eula.md">最终用户许可协议</a>
+        <a href="legal/privacy.md">隐私政策</a>
+        <a href="legal/third-party.md">第三方开源许可</a>
+        <a href="downloads/SHA256.txt">SHA256 校验</a>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <p>微信：austinslove</p>
+        <p>QQ 交流群：1015804340</p>
+        <p>¥99 限时体验价 · 之后 ¥128 终身买断</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MindVault</span>
+      <span>本地优先 · 数据始终在本机</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看截图">
+  <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+  <button class="lightbox-nav prev" type="button" aria-label="上一张">‹</button>
+  <img id="lightboxImg" src="" alt="" />
+  <button class="lightbox-nav next" type="button" aria-label="下一张">›</button>
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>

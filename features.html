@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>功能 — MindVault 思维仓</title>
+<meta name="description" content="MindVault v1.33.3 功能：手机扫码快传、收集箱、备注斜杠命令与 @ 提及、文件系统即数据源、导图/看板/日历/甘特、检查器、AI 四种范围、全屏演示、授权与在线更新。" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%236C9CFF'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C9CFF"/><stop offset="1" stop-color="#B36BFF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
+      <span class="brand-name">MindVault <span class="brand-sub">思维仓</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html" class="on">功能</a>
+      <a href="case.html">案例</a>
+      <a href="download.html">下载与购买</a>
+    </nav>
+    <a class="nav-cta" href="download.html">¥99 限时购买</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-sub-page" style="padding-bottom:34px">
+    <div class="hero-glow g1" aria-hidden="true"></div>
+    <div class="hero-glow g2" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow" data-reveal><b>功能</b> · v1.33.3</p>
+      <h1 data-reveal style="--d:.05s;font-size:clamp(40px,6.2vw,80px)">所有能力，<br /><span class="grad-text">都围绕同一批文件。</span></h1>
+      <p class="hero-sub" data-reveal style="--d:.1s">不导入、不迁移、不锁定格式。打开一个文件夹，就是打开一个项目。</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <!-- new 1: phone transfer -->
+      <div class="row reverse" id="new">
+        <div class="row-copy" data-reveal>
+          <p class="kicker">v1.33 新功能 · 手机快传</p>
+          <h3>手机扫一扫，<br />文件照片直接到电脑。</h3>
+          <p>电脑打开「设置 → 手机收集」，点一下「显示配对二维码」；手机用相机或微信扫一扫，同一 Wi-Fi 下立刻连上。不用装 App，不用网盘，不经过任何云服务器。</p>
+          <ul class="points">
+            <li>6 位一次性配对码 5 分钟有效，已配对设备可随时撤销</li>
+            <li>文字速记、拍照、相册图片、上传文件，一点发送就落到电脑</li>
+            <li>安卓还可安装「手机伴侣」App：扫码连接、原生拍照、分享上传</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="duo">
+            <div class="shot-frame"><img src="assets/shot-lan-qr.webp" alt="电脑端：手机收集扫码配对窗口，含二维码与 6 位一次性配对码 892470" loading="lazy" data-zoom data-lightbox data-caption="电脑端：设置 → 手机收集 → 显示配对二维码（6 位一次性配对码 5 分钟有效）" /></div>
+            <div class="phone-frame float"><img src="assets/shot-phone-image.webp" alt="手机端：MindVault 手机收集页面，已连接到电脑" loading="lazy" data-lightbox data-caption="手机端：扫码即连，「收集箱（默认）」接收文字、照片与文件" /></div>
+          </div>
+          <p class="shot-caption">左：电脑端扫码配对窗口　右：手机端收集页面（真实截图）</p>
+        </div>
+      </div>
+
+      <!-- new 2: inbox -->
+      <div class="row">
+        <div class="row-copy" data-reveal>
+          <p class="kicker">v1.33 新功能 · 收集箱</p>
+          <h3>收集箱：手机发的，<br />电脑马上看到。</h3>
+          <p>手机拍的照片、写的速记、传的文件，一点发送就出现在画布上的「收集箱」节点下——橙色连线一眼就能看见。展开左侧目录树同样能找到，再拖进任何项目文件夹，就归档成了正式资料。</p>
+          <ul class="points">
+            <li>文字、照片、文件三类一键发送，几秒内到达</li>
+            <li>收集箱里的照片直接以缩略图显示，检查器列出全部文件</li>
+            <li>拖进项目文件夹即移动，Ctrl+Z 可撤销</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-inbox.webp" alt="电脑端画布：收集箱节点下出现手机发来的照片、文字与文件三项" loading="lazy" data-zoom data-lightbox data-caption="收集箱：手机发来的照片、文字、文件三项已经在画布上，右侧检查器列出全部文件" /></div>
+          <p class="shot-caption">收集箱 · 手机端三项内容已到达电脑画布（演示仓库「汽车座椅面套开发项目」）</p>
+        </div>
+      </div>
+
+      <!-- new 3: slash commands -->
+      <div class="row reverse">
+        <div class="row-copy" data-reveal>
+          <p class="kicker">v1.33 新功能 · 备注斜杠命令</p>
+          <h3>敲个斜杠，<br />笔记想要什么来什么。</h3>
+          <p>在备注里另起一行敲 <b>/</b>，待办、表格、图片、附件、分割线、一级 / 二级标题、无序列表、引用、代码块 10 个基础块，加上「提及节点 / 相关方 / 标签」引用组，全部列出来。</p>
+          <ul class="points">
+            <li>接着打字就能筛选：<b>/待办</b>、<b>/表格</b>、<b>/引用</b>，回车即插</li>
+            <li>敲 <b>@</b> 还能插入 <b>[[双链]]</b>、<b>@姓名</b>、<b>#标签</b>；引用块标清出处</li>
+            <li>点蓝色双链跳到目标文件、一键返回；反向链接看清谁引用了这篇</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-slash-menu.webp" alt="备注里输入 / 后弹出的斜杠菜单：基础块 10 项 + 引用组" loading="lazy" data-zoom data-lightbox data-caption="斜杠菜单：基础块 10 项（待办事项、表格、图片、附件、分割线、标题、列表、引用、代码块）+ 引用组" /></div>
+          <div class="thumb-row">
+            <div class="shot-frame"><img src="assets/shot-slash-filter-task.webp" alt="输入 /待办 后候选只剩待办事项" loading="lazy" data-zoom data-lightbox data-caption="继续打字筛选：输入「/待办」只剩「待办事项」，回车插入" /></div>
+            <div class="shot-frame"><img src="assets/shot-slash-filter-table.webp" alt="输入 /表格 后候选只剩表格" loading="lazy" data-zoom data-lightbox data-caption="输入「/表格」只剩「表格」，3×3 表格带表头" /></div>
+            <div class="shot-frame"><img src="assets/shot-slash-filter-quote.webp" alt="输入 /引用 后候选只剩引用" loading="lazy" data-zoom data-lightbox data-caption="输入「/引用」只剩「引用」，回车插入引用块" /></div>
+          </div>
+          <p class="shot-caption">敲 / 弹出菜单 → 打字筛选 → 回车即插（真实截图）</p>
+        </div>
+      </div>
+
+      <!-- 1 files -->
+      <div class="row">
+        <div class="row-copy" data-reveal>
+          <h3>文件系统即数据源</h3>
+          <p>左侧就是你的磁盘。创建、重命名、移动、删除实时写回文件系统；外部程序改了文件，原生 fs.watch 会自动同步。</p>
+          <ul class="points">
+            <li>拖动文件到另一个文件夹，松手即完成磁盘移动</li>
+            <li>删除只标记缺失，不丢失备注与元数据</li>
+            <li>右键新建 Word / Excel / PowerPoint / Markdown / TXT</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-map.webp" alt="MindVault 导图视图，XX软件研发项目 演示仓库" loading="lazy" data-zoom data-lightbox data-caption="导图视图 · XX软件研发项目，15 个一级文件夹在画布上铺开" /></div>
+          <p class="shot-caption">XX软件研发项目 · 15 个一级文件夹在画布上铺开</p>
+        </div>
+      </div>
+
+      <!-- 2 inspector -->
+      <div class="row reverse">
+        <div class="row-copy" data-reveal>
+          <h3>右侧，是一个节点的全部</h3>
+          <p>写备注、贴图片、改状态、加标签、挂相关方、设截止日期。预览、快照、历史、概览四个页签，把文件的过去和现在都放在手边。</p>
+          <ul class="points">
+            <li>备注最近 50 个历史版本，图片与附件落盘去重</li>
+            <li>文件快照可一键恢复，操作历史可追溯</li>
+            <li>状态、标签、相关方、截止日期统一管理</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-inspector.webp" alt="右侧检查器与版本组" loading="lazy" data-zoom data-lightbox data-caption="检查器：版本组_需求规格说明书（v1.0 / v2.0 / 最终稿）与备注" /></div>
+          <p class="shot-caption">版本组与备注 · 需求规格说明书（3 个版本，含最终稿）</p>
+        </div>
+      </div>
+
+      <!-- 3 views -->
+      <div class="row">
+        <div class="row-copy" data-reveal>
+          <h3>导图、看板、日历、甘特</h3>
+          <p>导图看结构，看板看状态，日历看截止日期，甘特看时间与依赖。切换视图不会复制数据，状态与日期始终一致。</p>
+          <ul class="points">
+            <li>看板按状态 / 相关方 / 标签分组，WIP 上限与泳道</li>
+            <li>甘特显示前置依赖连线、里程碑基线与偏差天数</li>
+            <li>日历按截止日期排布，拖到某天即可改期</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-gantt.webp" alt="甘特视图" loading="lazy" data-zoom data-lightbox data-caption="甘特视图：15 条前置依赖、4 个里程碑与基线对比" /></div>
+          <p class="shot-caption">甘特 · 15 条前置依赖与 4 个里程碑</p>
+        </div>
+      </div>
+
+      <!-- 4 AI -->
+      <div class="row reverse">
+        <div class="row-copy" data-reveal>
+          <h3>AI 只读你给它的那一块</h3>
+          <p>上下文来自你的节点、备注与相关方。你决定给多少，AI 才能看到多少；点击发送之前，每一个字符都能预览。</p>
+          <ul class="points">
+            <li>回答可追加备注、另存子节点，批量改动可整批撤销</li>
+            <li>API Key 由 Windows DPAPI 加密，明文不落盘</li>
+            <li>不配置 Key 时，AI 入口完全不出现</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="grid grid-2">
+            <div class="card"><h3>当前节点</h3><p>只发送这一个节点的备注与元数据。</p></div>
+            <div class="card"><h3>当前分支</h3><p>发送父级与全部子节点，保留结构。</p></div>
+            <div class="card"><h3>选中节点</h3><p>框选多少就发送多少，适合批量整理。</p></div>
+            <div class="card"><h3>整个仓库</h3><p>把仓库当成一份资料，适合全局问答。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 presentation -->
+      <div class="row">
+        <div class="row-copy" data-reveal>
+          <h3>全屏演示与键盘脑图流</h3>
+          <p>右键「全屏演示此分支 / 整个导图」，大字标题按层级逐级展开。轮盘菜单与键盘脑图流，让手不必离开键盘。</p>
+          <ul class="points">
+            <li>Space 展开下一层，Shift+Space 收回，Esc 退出</li>
+            <li>Tab 新建子节点，Enter 新建兄弟节点，F2 改名</li>
+            <li>4–7 个高频扇区的轮盘菜单，可替代默认右键菜单</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-presentation.webp" alt="全屏演示" loading="lazy" data-zoom data-lightbox data-caption="全屏演示 · 01 需求分析 分支逐层展开" /></div>
+          <p class="shot-caption">全屏演示 · 01 需求分析 分支逐层展开</p>
+        </div>
+      </div>
+
+      <!-- 6 license -->
+      <div class="row reverse">
+        <div class="row-copy" data-reveal>
+          <h3>¥99 限时体验价，终身免费升级</h3>
+          <p>12 月 24 日前 ¥99，之后恢复 ¥128 永久买断。首次安装即享 7 天全功能试用；到期只暂停功能，不加密、不删除你的数据。授权码与一台电脑绑定，本地离线验签。</p>
+          <ul class="points">
+            <li>一次性买断，永久可用，含终身免费软件升级</li>
+            <li>应用内在线更新：Ed25519 签名清单 + SHA-256 校验</li>
+            <li>授权码格式不变，旧版授权与仓库数据完全兼容</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/shot-license-tab.webp" alt="许可证页面" loading="lazy" data-zoom data-lightbox data-caption="设置 → 许可证与关于 · 专业版已激活 · 终身免费升级" /></div>
+          <p class="shot-caption">设置 → 许可证与关于 · 专业版已激活 · 终身免费升级</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- more capabilities -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker" data-reveal>还有这些</p>
+        <h2 class="section-title" data-reveal style="--d:.05s">细节，决定它好不好用。</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card" data-reveal>
+          <h3>@ 提及与反向链接</h3>
+          <p>备注里敲 @ 列出节点、相关方与标签：节点插入 [[双链]]、同事插入 @姓名、标签插入 #标签；反向链接面板看清谁引用了这篇。</p>
+        </article>
+        <article class="card" data-reveal style="--d:.05s">
+          <h3>任务自动汇总</h3>
+          <p>备注里所有未完成的 <code>- [ ]</code> 自动收拢到任务清单，一条不漏，每条都标注来源文件。</p>
+        </article>
+        <article class="card" data-reveal style="--d:.1s">
+          <h3>手机伴侣 App（安卓）</h3>
+          <p>扫码即可连接电脑，支持原生拍照、相册多选与分享上传；不装 App 也能用浏览器扫码即传。</p>
+        </article>
+        <article class="card" data-reveal style="--d:.05s">
+          <h3>Ctrl K 全局搜索</h3>
+          <p>文件名、备注、标签、相关方与文档正文统一搜索；本地 SQLite 全文索引，离线可用。</p>
+        </article>
+        <article class="card" data-reveal style="--d:.1s">
+          <h3>批量与撤销</h3>
+          <p>多选后批量改状态、标签、相关方、截止日期、颜色与文件名；Ctrl+Z 整批还原。</p>
+        </article>
+        <article class="card" data-reveal style="--d:.15s">
+          <h3>数据健康与整库 ZIP</h3>
+          <p>数据库完整性检查、立即备份、一键恢复；整库可导出 ZIP（.mindrepo + files + manifest）。</p>
+        </article>
+      </div>
+      <div class="hero-actions" style="margin-top:42px" data-reveal>
+        <a class="btn btn-primary magnet" href="download.html">下载安装版</a>
+        <a class="btn btn-outline magnet" href="case.html">查看真实案例</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1d1d1f"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
+          MindVault 思维仓
+        </div>
+        <p>本地优先的文件系统思维导图管理器。<br />Windows 10 / 11 x64 · v1.33.3</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="features.html">功能</a>
+        <a href="case.html">案例</a>
+        <a href="download.html">下载与购买</a>
+        <a href="downloads/版本说明.md">版本说明</a>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <a href="legal/eula.md">最终用户许可协议</a>
+        <a href="legal/privacy.md">隐私政策</a>
+        <a href="legal/third-party.md">第三方开源许可</a>
+        <a href="downloads/SHA256.txt">SHA256 校验</a>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <p>微信：austinslove</p>
+        <p>QQ 交流群：1015804340</p>
+        <p>¥99 限时体验价 · 之后 ¥128 终身买断</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MindVault</span>
+      <span>本地优先 · 数据始终在本机</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看截图">
+  <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+  <button class="lightbox-nav prev" type="button" aria-label="上一张">‹</button>
+  <img id="lightboxImg" src="" alt="" />
+  <button class="lightbox-nav next" type="button" aria-label="下一张">›</button>
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
