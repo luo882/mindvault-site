@@ -1,38 +1,38 @@
-MindVault 思维仓 v1.33.3 安装说明
+MindVault 思维仓 v1.34.1 安装说明
 ======================================
 
 一、安装版
-1. 双击 MindVault-1.33.3-Setup.exe
+1. 双击 MindVault-1.34.1-Setup.exe
 2. 按向导完成安装（默认 D:\software\tools\MindVault，无 D 盘时安装到当前用户程序目录）
 3. 安装完成后桌面与开始菜单会出现「思维仓 MindVault」快捷方式
 4. 提示 SmartScreen 时选择「更多信息 -> 仍要运行」
 5. 覆盖安装不会丢失已有设置、授权与仓库数据
 
 二、便携版
-1. 打开 MindVault-1.33.3-便携版 文件夹（或解压 MindVault-1.33.3-portable.zip）
+1. 打开 MindVault-1.34.1-便携版 文件夹（或解压 MindVault-1.34.1-portable.zip）
 2. 双击 MindVault.exe
 3. 首次运行会在同目录创建 MindVaultData 保存设置与授权
 4. 迁移时请复制整个文件夹，不能只复制 exe
 
 三、在线更新
 把「更新源上传」里的 4 个文件按顺序上传到 OSS Bucket mindvault-updates 根目录：
-  1) MindVault-1.33.3-Setup.exe
-  2) MindVault-1.33.3-portable.zip
-  3) latest.json.sig
-  4) latest.json（最后上传）
-然后在软件内 设置 -> 许可证与关于 -> 软件更新 -> 检查更新 升级到 v1.33.3。
+  1) MindVault-1.34.1-Setup.exe（安装包）
+  2) MindVault-1.34.1-portable.zip（便携版包）
+  3) latest.json.sig（清单签名）
+  4) latest.json（版本清单，最后上传，保证原子发布）
+然后在软件内 设置 -> 许可证与关于 -> 软件更新 -> 检查更新 升级到 v1.34.1。
 
-四、v1.33.3 更新内容（摘要）
-1. 删除备注斜杠命令菜单中的「AI 续写」与「提取待办」两项（连同「AI」分组及相关代码、提示文案）。
-2. 斜杠命令菜单保留「基础块」（待办事项、表格、图片、附件、分割线、标题、列表、引用、代码块）与「引用」（提及节点 / 相关方 / 标签）两组。
-3. 其余功能与 v1.33.2 一致：@ 提及、AI 助手回答行距可调（默认 1.35）、画布底部提示条已移除、原备注工具栏保留。
+四、v1.34.1 更新内容（摘要）
+1. 设置 -> 仓库与性能 ->「大仓库与性能」新增「节点独立合成层（will-change: transform）」开关，默认关闭。
+2. 开启后为思维导图节点恢复独立 GPU 合成层（大仓库轻量模式与优先加载第一级模式下同样生效）；关闭恢复 will-change: auto。
+3. 开关即时生效、自动保存、刷新后保持；设置搜索「合成层」或「will-change」可定位。
+4. v1.34.0 五项修复（斜杠命令定位、放大编辑弹窗层级、节点清晰度、元数据导入、连线长度设置）全部保留。
 
 五、回退
-1. 回到 v1.33.2：双击 交付/v1.33.2/MindVault-1.33.2-Setup.exe 覆盖安装，或解压 交付/v1.33.2/MindVault-1.33.2-portable.zip 替换便携版目录。
-2. 回到 v1.33.1：双击 交付/v1.33.1/MindVault-1.33.1-Setup.exe 覆盖安装。
-3. 数据表未改动，回退后仓库、备注、标签、相关方与文件均可正常打开。
+1. 回到 v1.34.0：双击 交付/v1.34.0/MindVault-1.34.0-Setup.exe 覆盖安装，或解压 交付/v1.34.0/MindVault-1.34.0-portable.zip 替换便携版目录。
+2. 数据表未改动，回退后仓库、备注、标签、相关方与文件均可正常打开。
 
 六、校验安装包（可选）
 在命令行执行：
-  certutil -hashfile MindVault-1.33.3-Setup.exe SHA256
-将结果与 SHA256.txt 中的值比对（应为 fd838cd04cc05f11862d81435662a4e260a9ac7aa158b90190754b74f292cd9c）。
+  certutil -hashfile MindVault-1.34.1-Setup.exe SHA256
+将结果与 SHA256.txt 中的值比对（应为 6ceb955c5dbddbaf8c4bf18bfcb5aad0be948fca0dc72c8c687171bbb14b894c）。
