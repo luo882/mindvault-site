@@ -471,28 +471,6 @@
     });
   });
 
-  /* ---------- 倒计时（限时体验价） ---------- */
-  (function initCountdown() {
-    const els = $$("[data-countdown]");
-    if (!els.length) return;
-    const pad = (n) => String(n).padStart(2, "0");
-    const tick = () => {
-      els.forEach((el) => {
-        const target = new Date(el.dataset.countdown).getTime();
-        if (Number.isNaN(target)) return;
-        let diff = target - Date.now();
-        if (diff <= 0) { el.innerHTML = "<b>限时活动已结束，现价 ¥128</b>"; return; }
-        const d = Math.floor(diff / 86400000); diff -= d * 86400000;
-        const h = Math.floor(diff / 3600000); diff -= h * 3600000;
-        const m = Math.floor(diff / 60000); diff -= m * 60000;
-        const s = Math.floor(diff / 1000);
-        el.innerHTML = `<b data-cd-d>${d}</b><i>天</i><b data-cd-h>${pad(h)}</b><i>时</i><b data-cd-m>${pad(m)}</b><i>分</i><b data-cd-s>${pad(s)}</b><i>秒</i>`;
-      });
-    };
-    tick();
-    setInterval(tick, 1000);
-  })();
-
   /* ---------- 按钮磁吸 + 卡片光斑 ---------- */
   if (!reduceMotion) {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
