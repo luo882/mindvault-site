@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>功能 — MindVault 思维仓</title>
-<meta name="description" content="MindVault v1.34.1 功能：手机扫码快传、收集箱、备注斜杠命令与 @ 提及、文件系统即数据源、导图/看板/日历/甘特、检查器、AI 四种范围、全屏演示、授权与在线更新。" />
+<meta name="description" content="MindVault v1.41.0 功能：快速预览与 Windows 系统预览、手机扫码快传、收集箱、备注斜杠命令与 @ 提及、文件系统即数据源、导图/看板/日历/甘特/列表、检查器、AI 四种范围、全屏演示、授权与在线更新。" />
 <meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%236C9CFF'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
@@ -34,7 +34,7 @@
     <div class="hero-glow g1" aria-hidden="true"></div>
     <div class="hero-glow g2" aria-hidden="true"></div>
     <div class="container">
-      <p class="eyebrow" data-reveal><b>功能</b> · v1.34.1</p>
+      <p class="eyebrow" data-reveal><b>功能</b> · v1.41.0</p>
       <h1 data-reveal style="--d:.05s;font-size:clamp(40px,6.2vw,80px)">所有能力，<br /><span class="grad-text">都围绕同一批文件。</span></h1>
       <p class="hero-sub" data-reveal style="--d:.1s">不导入、不迁移、不锁定格式。打开一个文件夹，就是打开一个项目。</p>
     </div>
@@ -42,6 +42,24 @@
 
   <section class="section tight">
     <div class="container">
+      <!-- v1.41: quick preview & system preview -->
+      <div class="row" id="preview">
+        <div class="row-copy" data-reveal>
+          <p class="kicker">v1.41.0 新功能 · 快速预览</p>
+          <h3>按一下 Enter，<br />任何文件当场看清。</h3>
+          <p>Word、Excel、PPT、PDF、WPS 三件套、图纸、压缩包……选中文件按 Enter 即可预览。v1.41.0 新增与 Windows 资源管理器同款的系统预览：常规格式内置秒开，需要原生版式时一键切换。</p>
+          <ul class="points">
+            <li>Excel 大表格虚拟滚动，600 行约 0.2 秒打开；大 Word / PPTX 先显示快速文字</li>
+            <li>WPS 专有格式 .wps / .et / .dps 自动优先系统预览，失败自动回退内置预览</li>
+            <li>系统预览支持 Esc 关闭、← → 切换文件、窗口缩放同步；宿主 mv-prevhost.exe 随安装包附带</li>
+          </ul>
+        </div>
+        <div data-reveal style="--d:.08s">
+          <div class="shot-frame"><img src="assets/pv-preview-xlsx.png" alt="MindVault v1.41.0 快速预览 Excel 表格" loading="lazy" data-zoom data-lightbox data-caption="快速预览：600 行 Excel 表格虚拟滚动；底栏可一键切换系统预览 / 内置预览" /></div>
+          <p class="shot-caption">快速预览 · v1.41.0（Excel 大表格，真实截图）</p>
+        </div>
+      </div>
+
       <!-- new 1: phone transfer -->
       <div class="row reverse" id="new">
         <div class="row-copy" data-reveal>
@@ -141,12 +159,13 @@
       <!-- 3 views -->
       <div class="row">
         <div class="row-copy" data-reveal>
-          <h3>导图、看板、日历、甘特</h3>
-          <p>导图看结构，看板看状态，日历看截止日期，甘特看时间与依赖。切换视图不会复制数据，状态与日期始终一致。</p>
+          <h3>导图、看板、日历、甘特、列表</h3>
+          <p>导图看结构，看板看状态，日历看截止日期，甘特看时间与依赖，列表看全量；切换视图不会复制数据，状态与日期始终一致。</p>
           <ul class="points">
             <li>看板按状态 / 相关方 / 标签分组，WIP 上限与泳道</li>
             <li>甘特显示前置依赖连线、里程碑基线与偏差天数</li>
             <li>日历按截止日期排布，拖到某天即可改期</li>
+            <li>列表层级缩进与筛选联动，支持全部展开 / 收起</li>
           </ul>
         </div>
         <div data-reveal style="--d:.08s">
@@ -261,7 +280,7 @@
           <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1d1d1f"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
           MindVault 思维仓
         </div>
-        <p>本地优先的文件系统思维导图管理器。<br />Windows 10 / 11 x64 · v1.34.1</p>
+        <p>本地优先的文件系统思维导图管理器。<br />Windows 10 / 11 x64 · v1.41.0</p>
       </div>
       <div>
         <h4>产品</h4>

@@ -1,3 +1,3 @@
-6ceb955c5dbddbaf8c4bf18bfcb5aad0be948fca0dc72c8c687171bbb14b894c *MindVault-1.34.1-Setup.exe
-f2caf0475cd07a9ef25ee87e5770532bc513b518e2f9f97a888fe3bbeba77c9a *MindVault-1.34.1-portable.zip
-28174846fe8318c2639def7e4b8442bfad5809e8ff5306bf7185f7a96a3eb667 *MindVault-1.34.1-便携版/MindVault.exe
+8dc5595b0627df65359d91d4b22dd40cee9725aa4bb563c4c7071a0bf82ffe47 *MindVault-1.41.0-Setup.exe
+1534336ab2554898a35d588599f5de5b89befb7cd0a711af5dacc5007d1e238f *MindVault-1.41.0-portable.zip
+9bfabd60f2c1d04d45e679f833fd054d3c2f95ada0f32898be2e64592e9962eb *MindVault-1.41.0-便携版/MindVault.exe
