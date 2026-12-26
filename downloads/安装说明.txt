@@ -1,15 +1,17 @@
-MindVault 思维仓 v1.41.0 安装说明
+MindVault 思维仓 v1.41.1 安装说明
 ======================================
 
 一、安装版
-1. 双击 MindVault-1.41.0-Setup.exe
-2. 按向导完成安装（默认 D:\software\tools\MindVault，无 D 盘时安装到当前用户程序目录）
-3. 安装完成后桌面与开始菜单会出现「思维仓 MindVault」快捷方式
-4. 提示 SmartScreen 时选择「更多信息 -> 仍要运行」
-5. 覆盖安装不会丢失已有设置、授权与仓库数据
+1. 双击 MindVault-1.41.1-Setup.exe
+2. 按向导完成安装（全新安装默认装入当前用户程序目录 %LOCALAPPDATA%\Programs\MindVault，无需管理员权限，也可在安装界面点击「浏览」选择其它目录）
+3. 已安装旧版本的电脑会自动沿用原安装位置原地升级，不会产生两份安装
+4. 安装前会检查系统版本，仅支持 Windows 10 / 11（64 位）
+5. 安装完成后桌面与开始菜单会出现「思维仓 MindVault」快捷方式
+6. 提示 SmartScreen 时选择「更多信息 -> 仍要运行」
+7. 覆盖安装不会丢失已有设置、授权、仓库、备注与附件
 
 二、便携版
-1. 打开 MindVault-1.41.0-便携版 文件夹（或解压 MindVault-1.41.0-portable.zip）
+1. 打开 MindVault-1.41.1-便携版 文件夹（或解压 MindVault-1.41.1-portable.zip）
 2. 双击 MindVault.exe
 3. 首次运行会在同目录创建 MindVaultData 保存设置与授权
 4. 迁移时请复制整个文件夹，不能只复制 exe
@@ -17,26 +19,33 @@ MindVault 思维仓 v1.41.0 安装说明
 
 三、在线更新
 把「更新源上传」里的 4 个文件按顺序上传到 OSS Bucket mindvault-updates 根目录：
-  1) MindVault-1.41.0-Setup.exe（安装包）
-  2) MindVault-1.41.0-portable.zip（便携版包）
+  1) MindVault-1.41.1-Setup.exe（安装包）
+  2) MindVault-1.41.1-portable.zip（便携版包）
   3) latest.json.sig（清单签名）
   4) latest.json（版本清单，最后上传，保证原子发布）
-然后在软件内 设置 -> 许可证与关于 -> 软件更新 -> 检查更新 升级到 v1.41.0。
+然后在软件内 设置 -> 许可证与关于 -> 软件更新 -> 检查更新 升级到 v1.41.1。
 
-四、v1.41.0 更新内容（摘要）
-1. 新增 Windows 系统预览处理器宿主 mv-prevhost.exe（随安装包附带），快速预览弹窗可使用与资源管理器同款的系统预览（Office / WPS / Edge PDF）。
-2. 快速预览底栏新增「系统预览 / 用内置预览」一键切换；WPS 专有格式 .wps / .et / .dps 自动优先系统预览，失败自动回退内置预览。
-3. 系统预览支持 ESC 关闭、左右方向键切换、主窗口缩放同步；宿主异常退出自动重建。
-4. docx / xlsx / pptx / pdf 等常规格式默认继续使用内置快速预览（约 0.1-0.5 秒），需要原生版式时可点击「系统预览」。
-5. 系统预览依赖本机已安装并注册的预览处理器（WPS / Office / Edge 等）；未安装时自动回退内置预览。
+四、v1.41.1 更新内容（摘要）
+1. 安装器不再强制安装到 D 盘；全新安装默认进入当前用户程序目录，已安装旧版自动原地升级。
+2. 安装前检查 Windows 版本，仅支持 Windows 10 / 11（64 位），不满足时弹出明确提示。
+3. 预览宿主 mv-prevhost.exe 补充版本信息与图标，降低杀毒软件误报。
+4. 新增启动诊断日志（userData/logs/crash.log），启动失败时弹出错误提示。
+5. 升级 / 覆盖安装不改动数据库结构，不删除仓库、备注、附件、设置与许可证。
 
-五、回退
-1. 回到 v1.40.2：双击 交付/v1.40.2/MindVault-1.40.2-Setup.exe 覆盖安装，或解压 交付/v1.40.2/MindVault-1.40.2-portable.zip 替换便携版目录。
+五、打不开时的排查
+1. 确认系统是 Windows 10 / 11 64 位（Win + R 输入 winver 查看）。
+2. 右键桌面快捷方式 -> 打开文件所在位置，确认 MindVault.exe（约 250 MB）存在；若不存在，检查杀毒软件隔离区并恢复、将安装目录加入信任 / 白名单。
+3. 右键快捷方式 -> 属性，看目标路径是否正确；可把整个安装目录复制到 C:\MindVaultTest 并双击 MindVault.exe 测试。
+4. 双击后打开任务管理器查看是否有 MindVault.exe 进程；有则结束任务后重新打开。
+5. 若进程出现后马上消失：查看 %APPDATA%\MindVault\logs\crash.log；也可在安装目录尝试运行 MindVault.exe --disable-gpu。
+
+六、回退
+1. 回到 v1.41.0：双击 交付/v1.41.0/MindVault-1.41.0-Setup.exe 覆盖安装，或解压 交付/v1.41.0/MindVault-1.41.0-portable.zip 替换便携版目录。
 2. 数据表未改动，回退后仓库、备注、标签、相关方与文件均可正常打开。
 
-六、校验安装包（可选）
+七、校验安装包（可选）
 在命令行执行：
-  certutil -hashfile MindVault-1.41.0-Setup.exe SHA256
+  certutil -hashfile MindVault-1.41.1-Setup.exe SHA256
 将结果与 SHA256.txt 中的值比对：
-  安装包 SHA-256：8dc5595b0627df65359d91d4b22dd40cee9725aa4bb563c4c7071a0bf82ffe47
-  便携包 SHA-256：1534336ab2554898a35d588599f5de5b89befb7cd0a711af5dacc5007d1e238f
+  安装包 SHA-256：e55dc2c6c0b7f135989b379cd57af9e1d2c8bac3d28cc5b9c19c9fcaeb5e0f7b
+  便携包 SHA-256：c6cfe962d55127f450e103795236af0e86dbd1460428a592739b5f41ca1ad0f4
