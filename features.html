@@ -3,15 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="MindVault 思维仓 v1.41.0 功能与真实案例：快速预览与 Windows 系统预览、五种视图、文件即节点、备注双链、手机快传、AI 四种范围与在线更新；演示仓库 XX 软件研发项目（125 节点 / 15 一级文件夹 / 78 文件 / 26 条双链）。¥128 终身买断，B 站一键三连价 ¥118。" />
-<meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%236C9CFF'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3C/svg%3E" />
-<title>功能与案例：XX软件研发项目 — MindVault 思维仓 v1.41.0</title>
+<title>功能 — MindVault 思维仓 v1.41.0</title>
 <style>
   :root{
-    --ink:#1d1d1f; --sub:#6e6e73; --muted:#86868b; --line:#d2d2d7; --line-soft:#e8e8ed;
-    --bg:#fff; --gray:#f5f5f7; --blue:#0071e3; --blue-soft:#eaf4ff; --green:#0a8f5b;
-    --r:24px; --wrap:1180px; --dur:4200ms;
+    --ink:#111114; --sub:#6e6e73; --muted:#86868b; --line:#e5e5ea; --line-soft:#ececf0;
+    --bg:#fff; --gray:#f5f5f7; --indigo:#5B5BF0; --indigo-2:#7C6CFF; --indigo-soft:#eef0ff;
+    --dark:#0d0f1c; --dark-2:#15182c; --r:26px; --wrap:1220px; --dur:4600ms;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -21,597 +18,499 @@
   img{display:block}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 
-  /* 悬浮胶囊导航 */
-  .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;height:52px;padding:0 8px 0 16px;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(0,0,0,.07);border-radius:999px;box-shadow:0 10px 32px rgba(0,0,0,.1);animation:navIn .7s cubic-bezier(.2,.7,.2,1) both}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14.5px;letter-spacing:-.015em;padding-right:10px;white-space:nowrap}
-  .brand svg{width:25px;height:25px;flex:none}
-  .nav-links{display:flex;align-items:center;gap:1px;font-size:12.5px;color:#3a3a3c}
-  .nav-links a{padding:8px 11px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
+  /* 悬浮胶囊导航：只保留 首页 / 功能 / 下载按钮 */
+  .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;height:54px;padding:0 8px 0 18px;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border:1px solid rgba(0,0,0,.07);border-radius:999px;box-shadow:0 10px 32px rgba(0,0,0,.1);animation:navIn .6s cubic-bezier(.2,.7,.2,1) both}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14.5px;letter-spacing:-.015em;padding-right:16px;white-space:nowrap}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:4px;font-size:13px;color:#3a3a3c;padding-right:8px}
+  .nav-links a{padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
   .nav-links a:hover{background:#f2f2f5;color:#000}
-  .nav-cta{margin-left:6px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:9px 16px;transition:background .2s,transform .2s;white-space:nowrap}
-  .nav-cta:hover{background:#0077ed}
+  .nav-links a.on{background:#111114;color:#fff}
+  .nav-cta{background:var(--indigo);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:10px 18px;transition:background .2s,transform .2s;white-space:nowrap;box-shadow:0 6px 16px rgba(91,91,240,.28)}
+  .nav-cta:hover{background:#4b4be8}
   .nav-cta:active{transform:scale(.97)}
 
   /* hero */
-  .hero{padding:118px 0 0;text-align:center;position:relative;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;pointer-events:none;z-index:-1}
-  .hero-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;display:block}
-  .hero-bg i:nth-child(1){width:420px;height:420px;left:-120px;top:20px;background:#dbeafe;animation:blob 14s ease-in-out infinite alternate}
-  .hero-bg i:nth-child(2){width:380px;height:380px;right:-100px;top:120px;background:#ede9fe;animation:blob 17s ease-in-out infinite alternate-reverse}
-  .hero-bg i:nth-child(3){width:300px;height:300px;left:44%;top:360px;background:#e0f2fe;animation:blob 19s ease-in-out infinite alternate}
-  .hero-pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:#3a3a3c;background:#f5f5f7;border:1px solid #ececf0;border-radius:999px;padding:7px 14px;margin-bottom:20px;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) both}
-  .hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block;animation:livePulse 1.8s ease-in-out infinite}
-  .hero h1{font-size:clamp(46px,6.2vw,80px);line-height:1.04;letter-spacing:-.048em;font-weight:700;margin:0 auto 18px;max-width:1000px;animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
-  .hero h1 .dim{color:#86868b}
-  .hero .lead{font-size:clamp(17px,1.75vw,20px);line-height:1.52;color:var(--sub);max-width:760px;margin:0 auto 24px;animation:rise .8s .22s cubic-bezier(.2,.7,.2,1) both}
+  .hero{padding:124px 0 36px;text-align:center;position:relative;overflow:hidden}
+  .hero-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(600px 300px at 50% 0%, rgba(91,91,240,.14), transparent 70%),
+    radial-gradient(420px 260px at 85% 30%, rgba(124,108,255,.08), transparent 70%),
+    radial-gradient(420px 260px at 12% 35%, rgba(80,150,255,.07), transparent 70%)}
+  .hero-pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:550;color:#3a3a3c;background:#f5f5f7;border:1px solid #ececf0;border-radius:999px;padding:7px 14px;margin-bottom:22px;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) both}
+  .hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--indigo);display:block}
+  .hero h1{font-size:clamp(44px,5.8vw,76px);line-height:1.05;letter-spacing:-.048em;font-weight:700;margin:0 auto 18px;max-width:1000px;animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 .grad{background:linear-gradient(100deg,#5B5BF0 10%,#8B6CFF 60%,#4A9BFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{font-size:clamp(16px,1.55vw,19px);line-height:1.55;color:var(--sub);max-width:720px;margin:0 auto 24px;animation:rise .8s .22s cubic-bezier(.2,.7,.2,1) both}
   .actions{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;animation:rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
-  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 22px;font-size:14.5px;font-weight:500;transition:transform .2s,background .2s,box-shadow .2s}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 23px;font-size:14.5px;font-weight:550;transition:transform .2s,background .2s,box-shadow .2s}
   .btn:active{transform:scale(.97)}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(0,113,227,.24)}
-  .btn-primary:hover{background:#0077ed;box-shadow:0 10px 26px rgba(0,113,227,.32)}
-  .btn-link{color:var(--blue);padding:11px 8px}
+  .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 10px 24px rgba(91,91,240,.26)}
+  .btn-primary:hover{background:#4b4be8;box-shadow:0 12px 28px rgba(91,91,240,.34)}
+  .btn-link{color:var(--indigo);padding:12px 8px}
   .btn-link:hover{text-decoration:underline}
-  .trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--sub);animation:rise .8s .38s cubic-bezier(.2,.7,.2,1) both}
-  .trust span{display:inline-flex;align-items:center;gap:6px}
-  .trust svg{color:var(--green)}
+  .hero-meta{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;color:var(--sub);animation:rise .8s .38s cubic-bezier(.2,.7,.2,1) both}
+  .hero-meta b{color:var(--ink);font-weight:650}
+  .hero-meta span{display:inline-flex;align-items:baseline;gap:5px}
 
-  .hero-shot{max-width:1080px;margin:38px auto 0;padding:0 32px;position:relative;animation:rise .9s .44s cubic-bezier(.2,.7,.2,1) both}
-  .frame{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 28px 76px rgba(0,0,0,.14),0 6px 18px rgba(0,0,0,.05);overflow:hidden;position:relative}
-  .frame-bar{height:34px;background:#fbfbfd;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;padding:0 14px;gap:6px;position:relative;z-index:3}
-  .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;display:block;background:#d5d5da}
-  .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-  .frame-url{margin:0 auto;font-size:11px;color:#86868b;background:#f1f1f4;border-radius:6px;padding:3px 16px;transform:translateX(-17px)}
-  .hero-crop{height:438px;overflow:hidden;position:relative;background:#fafafa}
-  .hero-crop>img{position:absolute;left:-2%;top:50%;width:131%;transform:translate(0,-50%);animation:kenburns 22s ease-in-out infinite alternate}
-  .hs{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#1d1d1f;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:8px 12px 8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .2s,box-shadow .2s}
-  .hs:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
-  .hs i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--blue);display:block;flex:none}
-  .hs i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(0,113,227,.5);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
-  .hs1{left:36%;top:30%}.hs2{left:33%;top:7%}.hs3{right:3%;top:44%}
-  .float-chip{position:absolute;z-index:4;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,.07);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.11);font-size:11.5px;font-weight:600;padding:8px 12px;display:flex;align-items:center;gap:7px;animation:floaty 4.5s ease-in-out infinite alternate}
-  .float-chip i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
-  .chip-a{right:4%;bottom:9%;animation-delay:-1.2s}
-  .chip-b{left:4%;bottom:11%;animation-delay:-2.4s}
+  /* chapter */
+  .chapters{padding:34px 0 10px}
+  .sec{padding:52px 0;scroll-margin-top:84px}
+  .ch{display:grid;grid-template-columns:350px minmax(0,1fr);gap:56px;align-items:center}
+  .ch.rev{grid-template-columns:minmax(0,1fr) 350px}
+  .copy .no{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:650;color:var(--indigo);letter-spacing:.03em;margin:0 0 14px}
+  .copy .no i{font-style:normal;width:24px;height:1.5px;background:var(--indigo);display:block;border-radius:2px}
+  .copy h2{font-size:clamp(30px,2.95vw,38px);line-height:1.13;letter-spacing:-.036em;font-weight:700;margin:0 0 14px}
+  .copy p.desc{font-size:14.5px;line-height:1.62;color:var(--sub);margin:0 0 18px}
+  .points{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:10px}
+  .points li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5;color:#3a3a3c}
+  .points li svg{flex:none;margin-top:2px;color:var(--indigo)}
+  .points li b{font-weight:600;color:var(--ink)}
+  .copy .mini-link{font-size:13px;color:var(--indigo);font-weight:550;display:inline-flex;align-items:center;gap:5px}
+  .copy .mini-link:hover{text-decoration:underline}
+  .copy .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .copy .chips span{font-size:10.5px;font-weight:500;color:#3a3a3c;background:#f5f5f7;border:1px solid #eaeaef;border-radius:999px;padding:4px 9px}
 
-  /* stats */
-  .stats{padding:26px 0 8px}
-  .stats-in{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:20px 0}
-  .stat{text-align:center;padding:0 12px;border-right:1px solid var(--line-soft)}
-  .stat:last-child{border-right:0}
-  .stat b{display:block;font-size:32px;letter-spacing:-.04em;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
-  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
-  .stats-note{text-align:center;font-size:11px;color:var(--muted);margin-top:10px}
-
-  /* chapters */
-  .sec{padding:58px 0;scroll-margin-top:76px;position:relative}
-  .sec.gray{background:var(--gray)}
-  .ch{display:grid;grid-template-columns:340px minmax(0,1fr);gap:46px;align-items:center}
-  .ch.rev{grid-template-columns:minmax(0,1fr) 340px}
-  .copy .eyebrow{font-size:11.5px;font-weight:650;color:var(--blue);letter-spacing:.02em;margin:0 0 11px;display:flex;align-items:center;gap:8px}
-  .copy .eyebrow::before{content:"";width:16px;height:1.5px;background:var(--blue);display:block}
-  .copy h2{font-size:clamp(28px,2.55vw,34px);line-height:1.13;letter-spacing:-.034em;font-weight:700;margin:0 0 13px}
-  .copy p.desc{font-size:14px;line-height:1.58;color:var(--sub);margin:0 0 16px}
-  .checks{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:9px}
-  .checks li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.48;color:#3a3a3c}
-  .checks li svg{flex:none;margin-top:2px;color:var(--blue)}
-  .checks li b{font-weight:600;color:#1d1d1f}
-  .arrow-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--blue)}
-  .arrow-link:hover{text-decoration:underline}
+  /* dark stage — 参考案序的大舞台，衬托浅色界面 */
   .stage-wrap{min-width:0}
-  .stage{position:relative;height:492px;border-radius:var(--r);background:#f5f5f7;border:1px solid rgba(0,0,0,.07);box-shadow:0 22px 54px rgba(0,0,0,.09);overflow:hidden;cursor:pointer}
-  .stage-top{position:absolute;inset:0 0 auto 0;height:36px;background:rgba(251,251,253,.96);border-bottom:1px solid var(--line-soft);display:flex;align-items:center;padding:0 13px;gap:8px;z-index:8;font-size:11px;color:#86868b}
-  .stage-top .title{position:absolute;left:50%;transform:translateX(-50%);color:#3a3a3c;font-weight:600;font-size:11px;white-space:nowrap}
-  .stage-top .auto-state{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#6e6e73;background:#f0f0f3;border-radius:999px;padding:3px 8px}
-  .stage-top .auto-state i{width:5px;height:5px;border-radius:50%;background:var(--green);display:block;animation:livePulse 1.6s ease-in-out infinite}
-  .ch.paused .stage-top .auto-state i{background:#b0b0b5;animation:none}
-  .canvas{position:absolute;inset:36px 0 0 0;overflow:hidden;background:#f5f5f7}
-  .slide{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);pointer-events:none;background:#f5f5f7}
+  .stage{position:relative;border-radius:28px;padding:18px 18px 16px;background:
+    radial-gradient(560px 260px at 78% -8%, rgba(91,91,240,.38), transparent 68%),
+    radial-gradient(460px 240px at 8% 108%, rgba(58,120,255,.22), transparent 70%),
+    linear-gradient(160deg,#101324 0%,#0c0e1a 55%,#111426 100%);
+    border:1px solid rgba(255,255,255,.1);box-shadow:0 26px 60px rgba(14,16,36,.28),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+  .stage::before{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.05),transparent 30%)}
+  .stage-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px;font-size:11px;color:#a6abd0;position:relative;z-index:2}
+  .stage-head .win-dots{display:flex;gap:6px}
+  .stage-head .win-dots i{width:8px;height:8px;border-radius:50%;display:block;background:rgba(255,255,255,.2)}
+  .stage-head .win-dots i:nth-child(1){background:#ff5f57}.stage-head .win-dots i:nth-child(2){background:#febc2e}.stage-head .win-dots i:nth-child(3){background:#28c840}
+  .stage-head .st-title{font-size:11.5px;color:#c9cde8;font-weight:550;letter-spacing:.01em}
+  .stage-head .live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:#aeb3d6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:4px 10px}
+  .stage-head .live i{width:5px;height:5px;border-radius:50%;background:#67e8a5;display:block;animation:livePulse 1.6s ease-in-out infinite}
+  .ch.paused .stage-head .live i{background:#8b90ad;animation:none}
+
+  .win{position:relative;height:438px;border-radius:18px;overflow:hidden;background:#f5f5f7;box-shadow:0 16px 36px rgba(0,0,0,.35);cursor:pointer}
+  .slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none;background:#f5f5f7;overflow:hidden}
   .slide.on{opacity:1;transform:scale(1);pointer-events:auto}
   .slide>img{position:absolute;left:50%;top:50%;max-width:none}
   .z-pptx>img{width:148%;transform:translate(-50%,-58%)}
   .z-xlsx>img{width:160%;transform:translate(-50%,-61%)}
   .z-docx>img{width:158%;transform:translate(-50%,-57%)}
-  .z-pdf>img{width:152%;transform:translate(-50%,-50%)}
-  .z-sys>img{width:148%;transform:translate(-50%,-58%)}
+  .z-pdf>img{width:152%;transform:translate(-50%,-52%)}
+  .z-sys>img{width:148%;transform:translate(-50%,-49%)}
   .cover>img{position:static;width:100%;height:100%;object-fit:cover;object-position:center top}
-  .fit{display:flex;align-items:center;justify-content:center;padding:22px;background:#f5f5f7}
-  .fit>img{position:static;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:13px;box-shadow:0 14px 36px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.06)}
-  .phone-duo{position:static;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:24px;padding:20px}
+  .fit{display:flex;align-items:center;justify-content:center;padding:16px;background:#f5f5f7}
+  .fit>img{position:static;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+  .shot-wide{display:flex;align-items:center;justify-content:center;background:#f5f5f7}
+  .shot-wide img{position:static;width:100%;height:auto;max-height:100%;object-fit:contain}
+  .phone-duo{position:static;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:30px;background:#f5f5f7}
   .phone-duo figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .phone-duo img{height:390px;width:auto;border-radius:20px;border:5px solid #1d1d1f;box-shadow:0 16px 36px rgba(0,0,0,.18);background:#fff}
-  .phone-duo figcaption{font-size:10.5px;color:var(--sub);font-weight:500}
-  .hot{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 20px rgba(0,0,0,.13);border-radius:10px;padding:6px 10px;font-size:11px;font-weight:600;animation:pop .55s .25s cubic-bezier(.2,.9,.3,1.2) both}
-  .hot em{font-style:normal;width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;flex:none}
+  .phone-duo img{height:382px;width:auto;border-radius:20px;border:4px solid #16181f;box-shadow:0 14px 30px rgba(0,0,0,.22);background:#fff}
+  .phone-duo figcaption{font-size:10.5px;color:#6e6e73;font-weight:500}
+  .hot{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 22px rgba(0,0,0,.16);border-radius:10px;padding:6px 10px;font-size:11px;font-weight:600;color:#111;animation:pop .5s .25s cubic-bezier(.2,.9,.3,1.2) both}
+  .hot em{font-style:normal;width:17px;height:17px;border-radius:50%;background:var(--indigo);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;flex:none}
   .hot small{font-weight:400;color:#86868b;font-size:10px}
-
-  /* 柔和聚焦（去掉跑动鼠标）：聚焦框呼吸、画面轻呼吸、点击涟漪 */
-  .ch.inview .slide.on{animation:stageBreath 7s .7s ease-in-out infinite alternate}
-  @keyframes stageBreath{from{transform:scale(1)}to{transform:scale(1.013)}}
-  .spot{position:absolute;z-index:4;border-radius:14px;border:1.5px solid rgba(0,113,227,.26);box-shadow:0 0 0 5px rgba(0,113,227,.05);pointer-events:none;opacity:0}
+  .spot{position:absolute;z-index:4;border-radius:14px;border:1.5px solid rgba(91,91,240,.24);box-shadow:0 0 0 5px rgba(91,91,240,.05);pointer-events:none;opacity:0}
   .slide.on .spot{opacity:1;animation:spotPulse 3.8s ease-in-out infinite}
-  @keyframes spotPulse{0%,100%{border-color:rgba(0,113,227,.18);box-shadow:0 0 0 4px rgba(0,113,227,.03)}50%{border-color:rgba(0,113,227,.62);box-shadow:0 0 0 9px rgba(0,113,227,.1)}}
-  .ripple{position:absolute;z-index:10;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(0,113,227,.32);pointer-events:none;animation:ripple .6s ease-out forwards}
-  @keyframes ripple{from{transform:scale(.5);opacity:.85}to{transform:scale(7);opacity:0}}
-  .tab-caption.swap{animation:capIn .35s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes capIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .ch.inview .slide.on{animation:stageBreath 7s .7s ease-in-out infinite alternate}
+  .ripple{position:absolute;z-index:10;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(91,91,240,.34);pointer-events:none;animation:ripple .6s ease-out forwards}
 
-  /* tabs with progress */
-  .seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-  .seg button{position:relative;overflow:hidden;font-size:12px;font-weight:500;color:#4a4a4f;background:#f0f0f3;border:1px solid transparent;border-radius:999px;padding:6px 13px 7px;transition:background .2s,color .2s,box-shadow .2s}
-  .seg button:hover{background:#e8e8ed;color:#1d1d1f}
-  .seg button.on{background:#1d1d1f;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
-  .seg .prog{position:absolute;left:11px;right:11px;bottom:3px;height:1.5px;border-radius:2px;background:rgba(255,255,255,.7);transform-origin:left;transform:scaleX(0);opacity:0}
-  .seg button.on .prog{opacity:1;animation:tabprog var(--dur) linear forwards;animation-play-state:paused}
-  .ch.inview:not(.paused) .seg button.on .prog{animation-play-state:running}
-  .tab-caption{font-size:11.5px;color:var(--muted);margin:8px 2px 0;line-height:1.45;min-height:17px}
-  .tab-caption b{color:#4a4a4f;font-weight:600}
-  .stage-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-  .live{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
-  .live i{width:5px;height:5px;border-radius:50%;background:var(--green);display:block;animation:livePulse 1.6s ease-in-out infinite}
-  .ch.paused .live i{background:#b0b0b5;animation:none}
+  /* tabs inside dark stage */
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 0;position:relative;z-index:2}
+  .tabs button{position:relative;overflow:hidden;font-size:12px;font-weight:500;color:#b6bbd9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:7px 14px 8px;transition:background .2s,color .2s,border-color .2s}
+  .tabs button:hover{background:rgba(255,255,255,.13);color:#fff}
+  .tabs button.on{background:#fff;color:#111114;border-color:#fff;font-weight:600}
+  .tabs .prog{position:absolute;left:12px;right:12px;bottom:3px;height:1.5px;border-radius:2px;background:var(--indigo);transform-origin:left;transform:scaleX(0);opacity:0}
+  .tabs button.on .prog{opacity:1;animation:tabprog var(--dur) linear forwards;animation-play-state:paused}
+  .ch.inview:not(.paused) .tabs button.on .prog{animation-play-state:running}
+  .cap{margin:10px 3px 2px;font-size:11.5px;line-height:1.45;color:#9aa0c2;position:relative;z-index:2;min-height:17px}
+  .cap.swap{animation:capIn .35s cubic-bezier(.2,.7,.2,1) both}
 
-  /* closing case + download */
-  .closing{padding:56px 0 46px;background:var(--gray)}
-  .closing-card{background:#fff;border-radius:28px;border:1px solid rgba(0,0,0,.06);box-shadow:0 18px 50px rgba(0,0,0,.07);padding:38px 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
-  .closing-card>div{min-width:0}
-  .closing-card .eyebrow{font-size:11.5px;font-weight:650;color:var(--blue);margin:0 0 10px;letter-spacing:.02em}
-  .closing-card h2{font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.036em;font-weight:700;margin:0 0 12px}
-  .closing-card p.desc{font-size:13.5px;line-height:1.58;color:var(--sub);margin:0 0 14px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
-  .chip{font-size:10.5px;color:#3a3a3c;background:#f5f5f7;border:1px solid #e8e8ed;border-radius:999px;padding:4px 9px}
-  .mini-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0 0 14px;padding:0;list-style:none}
-  .mini-checks li{display:flex;gap:7px;font-size:12px;color:#3a3a3c;line-height:1.45}
-  .mini-checks svg{flex:none;margin-top:2px;color:var(--blue)}
-  .marquee{overflow:hidden;width:100%;max-width:100%;margin-top:14px;padding:8px 0;border-top:1px solid var(--line-soft);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-  .marquee-in{display:flex;gap:7px;width:max-content;animation:marquee 26s linear infinite}
-  .marquee:hover .marquee-in{animation-play-state:paused}
-  .marquee span{font-size:10.5px;font-weight:500;color:#4a4a4f;background:#f5f5f7;border:1px solid #eaeaef;border-radius:7px;padding:4px 9px;white-space:nowrap}
-  .dl-box{background:linear-gradient(180deg,#fbfbfd,#f5f5f7);border:1px solid #e8e8ed;border-radius:22px;padding:26px 24px;text-align:center}
-  .badge-v{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:650;border-radius:99px;padding:4px 11px;margin-bottom:12px}
-  .badge-v i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
-  .price{font-size:40px;font-weight:700;letter-spacing:-.045em;line-height:1}
-  .price small{font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--sub);margin-left:6px}
-  .price-sub{font-size:12px;color:var(--sub);margin:8px 0 16px;line-height:1.5}
-  .dl-box .btn{width:100%;justify-content:center;margin-bottom:8px}
-  .dl-sub{font-size:12px;color:var(--blue);font-weight:500;display:inline-block;margin:2px 0 12px}
-  .dl-meta{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px}
-  .dl-meta code{font-family:ui-monospace,Consolas,monospace;color:#6e6e73;font-size:10px;word-break:break-all}
-  .footer{border-top:1px solid var(--line-soft);padding:20px 0;font-size:11px;color:var(--muted);background:#fff}
-  .footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  /* stats inside case copy */
+  .case-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .case-stats div{background:#f5f5f7;border:1px solid #ececf0;border-radius:14px;padding:12px 14px}
+  .case-stats b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.04em;font-weight:700}
+  .case-stats span{display:block;font-size:10.5px;color:var(--muted);margin-top:4px}
+  .more-case{margin:2px 0 16px;border-top:1px solid var(--line-soft);padding-top:12px}
+  .more-case summary{cursor:pointer;font-size:12.5px;color:var(--indigo);font-weight:550;user-select:none}
+  .more-case summary:hover{text-decoration:underline}
+  .more-case .mc-body{font-size:12px;line-height:1.65;color:var(--sub);padding-top:10px}
+  .more-case .mc-body b{color:var(--ink)}
+  .more-case ol{margin:6px 0 0;padding-left:18px;display:grid;grid-template-columns:1fr;gap:4px}
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  /* more features */
+  .more{padding:58px 0 30px;background:var(--gray)}
+  .sec-head{max-width:720px;margin-bottom:26px}
+  .sec-head .k{font-size:12px;font-weight:650;color:var(--indigo);letter-spacing:.03em;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+  .sec-head .k i{width:24px;height:1.5px;background:var(--indigo);display:block}
+  .sec-head h2{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.04em;font-weight:700;margin:0 0 10px}
+  .sec-head p{font-size:14.5px;color:var(--sub);margin:0;line-height:1.55}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mcard{background:#fff;border:1px solid #e9e9ee;border-radius:18px;padding:20px 20px 18px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+  .mcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,17,20,.06)}
+  .mcard .ico{width:36px;height:36px;border-radius:10px;background:var(--indigo-soft);color:var(--indigo);display:flex;align-items:center;justify-content:center;flex:none}
+  .mcard h3{font-size:14.5px;margin:0 0 5px;font-weight:650;letter-spacing:-.01em}
+  .mcard p{font-size:12px;line-height:1.5;color:var(--sub);margin:0}
+
+  /* bottom cta */
+  .cta{padding:64px 0 58px;text-align:center;background:#fff}
+  .cta .badge{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-soft);color:var(--indigo);font-size:11.5px;font-weight:650;border-radius:99px;padding:5px 12px;margin-bottom:14px}
+  .cta .badge i{width:6px;height:6px;border-radius:50%;background:var(--indigo);display:block}
+  .cta h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em;font-weight:700;margin:0 0 12px}
+  .cta p{font-size:14.5px;color:var(--sub);margin:0 auto 24px;max-width:560px;line-height:1.5}
+  .cta .meta{margin-top:16px;font-size:11.5px;color:var(--muted)}
+
+  .footer{border-top:1px solid var(--line-soft);padding:24px 0;font-size:11.5px;color:var(--muted);background:#fff}
+  .footer-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .foot-links{display:flex;gap:14px;flex-wrap:wrap}
+  .foot-links a:hover{color:var(--indigo)}
+
+  /* reveal + motion */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .ch .stage-wrap.reveal{transition-delay:.08s}
-
   @keyframes navIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
-  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-  @keyframes blob{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(30px,24px,0) scale(1.12)}}
-  @keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(10,143,91,.45)}50%{box-shadow:0 0 0 5px rgba(10,143,91,0)}}
-  @keyframes ping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.1);opacity:0}}
-  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-  @keyframes kenburns{from{transform:translate(0,-50%) scale(1)}to{transform:translate(0,-50%) scale(1.04)}}
-  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(103,232,165,.45)}50%{box-shadow:0 0 0 5px rgba(103,232,165,0)}}
+  @keyframes stageBreath{from{transform:scale(1)}to{transform:scale(1.01)}}
+  @keyframes spotPulse{0%,100%{border-color:rgba(91,91,240,.16);box-shadow:0 0 0 4px rgba(91,91,240,.03)}50%{border-color:rgba(91,91,240,.55);box-shadow:0 0 0 9px rgba(91,91,240,.09)}}
+  @keyframes ripple{from{transform:scale(.5);opacity:.85}to{transform:scale(7);opacity:0}}
   @keyframes tabprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes cursorA{0%{left:14%;top:68%}20%{left:20%;top:45%}42%{left:44%;top:22%}58%{left:62%;top:22%}72%{left:66%;top:44%;transform:scale(.88)}78%{left:66%;top:44%;transform:scale(1.08)}100%{left:78%;top:86%}}
-  @keyframes cursorB{0%{left:84%;top:82%}25%{left:66%;top:58%}48%{left:40%;top:46%}64%{left:34%;top:26%;transform:scale(.88)}70%{left:34%;top:26%;transform:scale(1.08)}100%{left:18%;top:82%}}
-  @keyframes cursorC{0%{left:82%;top:80%}30%{left:58%;top:56%}55%{left:46%;top:26%;transform:scale(.88)}61%{left:46%;top:26%;transform:scale(1.08)}100%{left:20%;top:64%}}
-
-
-  /* more features bento */
-  .sec-head{max-width:740px;margin-bottom:26px}
-  .sec-head .eyebrow{font-size:11.5px;font-weight:650;color:var(--blue);margin:0 0 10px;letter-spacing:.02em}
-  .sec-head h2{font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.034em;font-weight:700;margin:0 0 10px}
-  .sec-head p{font-size:14px;line-height:1.55;color:var(--sub);margin:0}
-  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .bcard{background:#f5f5f7;border-radius:20px;padding:22px;border:1px solid rgba(0,0,0,.04);min-height:160px;display:flex;flex-direction:column}
-  .bcard.wide{grid-column:span 2;flex-direction:row;gap:20px;align-items:flex-start}
-  .bcard .ico{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:12px;flex:none;border:1px solid var(--line-soft)}
-  .bcard.wide .ico{margin:0}
-  .bcard h3{font-size:16.5px;letter-spacing:-.02em;margin:0 0 7px;font-weight:700}
-  .bcard p{font-size:12.5px;line-height:1.55;color:var(--sub);margin:0}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .tag{font-size:10.5px;color:#3a3a3c;background:#fff;border:1px solid #e8e8ed;border-radius:999px;padding:4px 9px}
-  @media (max-width:980px){.bento{grid-template-columns:1fr}.bcard.wide{grid-column:auto;flex-direction:column;gap:0}.bcard.wide .ico{margin-bottom:12px}}
+  @keyframes capIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
     .reveal{opacity:1;transform:none}
-    .demo-cursor{display:none}
   }
-  @media (max-width:980px){
-    .nav-links{display:none}
-    .ch,.ch.rev{grid-template-columns:1fr;gap:22px}
+  @media (max-width:1020px){
+    .nav-links a:first-child{display:none}
+    .ch,.ch.rev{grid-template-columns:1fr;gap:24px}
     .ch.rev .stage-wrap{order:2}.ch.rev .copy{order:1}
-    .stage{height:420px}
-    .closing-card{grid-template-columns:1fr;padding:28px 24px}
-    .stats-in{grid-template-columns:1fr 1fr;row-gap:18px}
-    .stat:nth-child(2){border-right:0}
+    .win{height:400px}
+    .more-grid{grid-template-columns:1fr 1fr}
   }
-
-  /* page nav / footer / details */
-  .nav-links a.on{background:#1d1d1f;color:#fff}
-  .footer{padding:34px 0 22px}
-  .footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line-soft)}
-  .footer-brand{display:flex;align-items:center;gap:8px;font-weight:650;font-size:13px;color:var(--ink);margin-bottom:8px}
-  .footer h4{font-size:11.5px;font-weight:650;color:var(--ink);margin:0 0 8px}
-  .footer p,.footer a{font-size:11.5px;line-height:1.72;color:var(--sub)}
-  .footer .footer-grid a{display:block}
-  .footer a:hover{color:var(--blue)}
-  .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;font-size:11px;color:var(--muted)}
-  .more-case{margin-top:14px;border-top:1px solid var(--line-soft);padding-top:12px}
-  .more-case summary{cursor:pointer;font-size:12.5px;color:var(--blue);font-weight:500;user-select:none}
-  .more-case summary:hover{text-decoration:underline}
-  .more-case .mc-body{font-size:12px;line-height:1.65;color:var(--sub);padding-top:10px}
-  .more-case .mc-body b{color:#1d1d1f}
-  .more-case ol{margin:6px 0 0;padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}
-  @media (max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}.more-case ol{grid-template-columns:1fr}}
+  @media (max-width:640px){.more-grid{grid-template-columns:1fr}}
 </style>
+<meta name="description" content="MindVault 思维仓 v1.41.0 功能：快速预览与 Windows 系统预览、导图/看板/日历/甘特/列表五种视图、文件即节点、备注双链、手机快传、AI 四种范围、全屏演示、许可证与在线更新。演示仓库 XX 软件研发项目（125 节点 / 15 一级文件夹 / 78 文件 / 26 条双链）。¥128 终身买断，B 站一键三连价 ¥118。" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235B5BF0'/%3E%3Cg fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10'/%3E%3C/g%3E%3C/svg%3E" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="index.html" aria-label="MindVault 思维仓">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4AA8FF"/><stop offset="1" stop-color="#7A6CFF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3.2" fill="#fff"/><circle cx="17" cy="32" r="3.2" fill="#fff"/><circle cx="17" cy="42" r="3.2" fill="#fff"/><circle cx="49" cy="32" r="4.2" fill="#fff"/></svg>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B5BF0"/><stop offset="1" stop-color="#8B6CFF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3.2" fill="#fff"/><circle cx="17" cy="32" r="3.2" fill="#fff"/><circle cx="17" cy="42" r="3.2" fill="#fff"/><circle cx="49" cy="32" r="4.2" fill="#fff"/></svg>
     MindVault 思维仓
   </a>
   <nav class="nav-links">
     <a href="index.html">首页</a>
     <a href="features.html" class="on">功能</a>
-    <a href="download.html">下载与购买</a>
-    <a href="#preview">动态演示</a>
-    <a href="#more">更多功能</a>
-    <a href="#case">真实案例</a>
   </nav>
   <a class="nav-cta" href="download.html">下载 v1.41.0</a>
 </header>
 
-<main id="top">
+<main>
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="hero-pill"><i></i>MindVault 1.41 · 功能与真实案例 · XX 软件研发项目</div>
-      <h1>把整个项目，<br /><span class="dim">装进一张会呼吸的图。</span></h1>
-      <p class="lead">文件即节点，文件夹即结构。从快速预览、多视图、备注双链到手机快传与 AI 助手，所有能力都在这一页看清；演示仓库「XX 软件研发项目」包含 15 个一级文件夹、125 个节点、78 个文件，从立项到交付全部装进一个文件夹。</p>
+      <div class="hero-pill"><i></i>MindVault 1.41 · 功能一览</div>
+      <h1>所有能力，<br /><span class="grad">都围绕同一批文件。</span></h1>
+      <p class="lead">不导入、不迁移、不锁定格式。打开一个文件夹，就是打开一个项目：快速预览、五种视图、文件即节点、备注双链、手机快传与 AI 助手，都在同一个工作区里。</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#download">下载 v1.41.0
+        <a class="btn btn-primary" href="#ch1">浏览功能 ↓</a>
+        <a class="btn btn-link" href="download.html">下载 v1.41.0 →</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>5</b> 种视图</span>
+        <span><b>10+</b> 种格式预览</span>
+        <span><b>125</b> 节点真实案例</span>
+        <span><b>0%</b> 上传云端</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="chapters">
+
+    <!-- 01 快速预览 -->
+    <section class="sec" id="ch1">
+      <div class="wrap">
+        <div class="ch" data-chapter>
+          <div class="copy reveal">
+            <p class="no"><i></i>01 快速预览</p>
+            <h2>按一下 Enter，<br />任何文件当场看清。</h2>
+            <p class="desc">不再开一堆窗口。焦点只落在你关心的那一块版式上：Word、Excel、PPT、PDF、WPS 专有格式，选中按 Enter 即可预览。</p>
+            <ul class="points">
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>版式保真</b>：标题、表格、图片按页面还原，支持上一页 / 下一页</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>大表格秒开</b>：虚拟滚动只渲染可见行，600 行约 0.2 秒</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>系统预览</b>：需要原生版式时一键切换，与资源管理器同款</span></li>
+            </ul>
+            <a class="mini-link" href="#ch5">查看 XX 软件研发项目实拍 →</a>
+          </div>
+          <div class="stage-wrap reveal">
+            <div class="stage">
+              <div class="stage-head">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="st-title">快速预览 · 放大当前功能区域</span>
+                <span class="live"><i></i>自动循环演示</span>
+              </div>
+              <div class="win" title="点击画面切换到下一项">
+                <div class="slide z-pptx on" data-slide="pptx"><img src="assets/pv-preview-pptx.png" alt="PPT 快速预览" /><div class="spot" style="left:17%;top:13%;right:17%;bottom:24%"></div><div class="hot" style="left:6%;top:7%"><em>1</em><span>原生版式 <small>高保真呈现</small></span></div><div class="hot" style="right:6%;bottom:6%"><em>2</em><span>一键系统预览 <small>资源管理器同款</small></span></div></div>
+                <div class="slide z-xlsx" data-slide="xlsx"><img src="assets/pv-preview-xlsx.png" alt="Excel 快速预览" /><div class="spot" style="left:6%;top:14%;right:6%;bottom:16%"></div><div class="hot" style="right:6%;top:7%"><em>1</em><span>虚拟滚动 <small>只渲染可见行</small></span></div></div>
+                <div class="slide z-docx" data-slide="docx"><img src="assets/pv-preview-docx.png" alt="Word 快速预览" /><div class="spot" style="left:13%;top:12%;right:22%;bottom:30%"></div><div class="hot" style="left:6%;top:7%"><em>1</em><span>版式保真 <small>表格 · 图片 · 标题</small></span></div></div>
+                <div class="slide z-pdf" data-slide="pdf"><img src="assets/pv-preview-pdf.png" alt="PDF 快速预览" /><div class="spot" style="left:13%;top:9%;right:16%;bottom:40%"></div><div class="hot" style="right:6%;top:7%"><em>1</em><span>摘录本页到备注 <small>重点直接带走</small></span></div></div>
+                <div class="slide z-sys" data-slide="sys"><img src="assets/pv-preview-pptx.png" alt="系统预览入口" /><div class="hot" style="right:6%;bottom:7%"><em>↗</em><span>系统预览 <small>WPS / Office / Edge PDF</small></span></div></div>
+              </div>
+              <div class="tabs">
+                <button class="on" data-slide="pptx" data-cap="PPT：按真实版式渲染，支持上一页 / 下一页与摘录本页到备注">PPT 演示<i class="prog"></i></button>
+                <button data-slide="xlsx" data-cap="Excel：Web Worker 解析 + 虚拟滚动，大表格只渲染眼前几行">Excel 表格<i class="prog"></i></button>
+                <button data-slide="docx" data-cap="Word：标题、段落、表格、图片与页面版式完整保留">Word 文档<i class="prog"></i></button>
+                <button data-slide="pdf" data-cap="PDF：多页缩放、页码定位，支持摘录本页到备注">PDF 文档<i class="prog"></i></button>
+                <button data-slide="sys" data-cap="系统预览：调用本机 Office / WPS / Edge 预览处理器，失败自动回退内置预览">系统预览<i class="prog"></i></button>
+              </div>
+              <p class="cap">PPT：按真实版式渲染，支持上一页 / 下一页与摘录本页到备注</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 五种视图 -->
+    <section class="sec" id="ch2">
+      <div class="wrap">
+        <div class="ch rev" data-chapter>
+          <div class="stage-wrap reveal">
+            <div class="stage">
+              <div class="stage-head">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="st-title">XX软件研发项目 · 同一批文件的五种视角</span>
+                <span class="live"><i></i>自动循环演示</span>
+              </div>
+              <div class="win" title="点击画面切换到下一项">
+                <div class="slide cover on" data-slide="map"><img src="assets/pv-demo-view-map.png" alt="导图视图" /></div>
+                <div class="slide cover" data-slide="kanban"><img src="assets/pv-demo-view-kanban.png" alt="看板视图" /></div>
+                <div class="slide cover" data-slide="calendar"><img src="assets/pv-demo-view-calendar.png" alt="日历视图" /></div>
+                <div class="slide cover" data-slide="gantt"><img src="assets/pv-demo-view-gantt.png" alt="甘特视图" /></div>
+                <div class="slide cover" data-slide="list"><img src="assets/pv-demo-view-list.png" alt="列表视图" /></div>
+              </div>
+              <div class="tabs">
+                <button class="on" data-slide="map" data-cap="导图：15 个一级文件夹、125 个节点铺在一张画布上，连线清晰">导图<i class="prog"></i></button>
+                <button data-slide="kanban" data-cap="看板：按状态分列，已完成 26 / 进行中 41 / 未开始 42，卡片带日期与负责人">看板<i class="prog"></i></button>
+                <button data-slide="calendar" data-cap="日历：按截止日期自动排布，拖到某天即可改期">日历<i class="prog"></i></button>
+                <button data-slide="gantt" data-cap="甘特：15 条前置依赖、4 个里程碑、基线对比与逾期标记">甘特<i class="prog"></i></button>
+                <button data-slide="list" data-cap="列表：层级缩进与筛选联动，支持全部展开 / 收起">列表<i class="prog"></i></button>
+              </div>
+              <p class="cap">导图：15 个一级文件夹、125 个节点铺在一张画布上，连线清晰</p>
+            </div>
+          </div>
+          <div class="copy reveal">
+            <p class="no"><i></i>02 五种视图</p>
+            <h2>同一个仓库，<br />不同视角。</h2>
+            <p class="desc">导图看结构，看板看进度，日历看节点，甘特看依赖，列表看全量。切换视图不会复制数据，状态、日期与负责人始终一致。</p>
+            <ul class="points">
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>五种视图一键切换</b>：导图 / 看板 / 日历 / 甘特 / 列表</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span>按<b>状态、截止日期、负责人、标签</b>统一筛选</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span>列表保留<b>文件夹层级</b>与展开箭头，筛选结果同步</span></li>
+            </ul>
+            <a class="mini-link" href="#ch3">了解文件如何变成节点 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 文件即节点 -->
+    <section class="sec" id="ch3">
+      <div class="wrap">
+        <div class="ch" data-chapter>
+          <div class="copy reveal">
+            <p class="no"><i></i>03 文件即节点</p>
+            <h2>你的文件夹，<br />本来就有结构。</h2>
+            <p class="desc">不是把文件导入数据库，而是直接在磁盘文件夹上工作。移动节点就是移动文件，重命名、删除、新建——文件夹始终是唯一真相。</p>
+            <ul class="points">
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>拖拽即整理</b>：文件夹树与画布实时同步，支持折叠与懒加载</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>右键复制路径 · 多选打包</b>：多个节点一键打包 ZIP 到桌面或指定文件夹</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>自动编号 · 分支编号 · 连线避让</b>：复杂项目一眼看清</span></li>
+            </ul>
+            <a class="mini-link" href="#ch5">查看 125 节点真实案例 →</a>
+          </div>
+          <div class="stage-wrap reveal">
+            <div class="stage">
+              <div class="stage-head">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="st-title">文件管理 · 画布与磁盘一体</span>
+                <span class="live"><i></i>自动循环演示</span>
+              </div>
+              <div class="win" title="点击画面切换到下一项">
+                <div class="slide cover on" data-slide="tree"><img src="assets/pv-demo-tree.png" alt="文件夹树与画布" /></div>
+                <div class="slide cover" data-slide="list"><img src="assets/pv-demo-view-list.png" alt="列表总览" /></div>
+                <div class="slide cover" data-slide="main"><img src="assets/pv-demo-main.png" alt="项目总览" /></div>
+              </div>
+              <div class="tabs">
+                <button class="on" data-slide="tree" data-cap="文件夹树与画布：展开、定位、折叠、拖拽整理全部同步到磁盘">文件夹树<i class="prog"></i></button>
+                <button data-slide="list" data-cap="列表总览：按名称或路径筛选，一键全部展开 / 全部收起">列表总览<i class="prog"></i></button>
+                <button data-slide="main" data-cap="画布总览：自定义连线、版本组与节点备注同时呈现">画布总览<i class="prog"></i></button>
+              </div>
+              <p class="cap">文件夹树与画布：展开、定位、折叠、拖拽整理全部同步到磁盘</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 备注 · 双链 · 手机快传 -->
+    <section class="sec" id="ch4">
+      <div class="wrap">
+        <div class="ch rev" data-chapter>
+          <div class="stage-wrap reveal">
+            <div class="stage">
+              <div class="stage-head">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="st-title">备注与移动协作 · 真实界面</span>
+                <span class="live"><i></i>自动循环演示</span>
+              </div>
+              <div class="win" title="点击画面切换到下一项">
+                <div class="slide fit on" data-slide="note"><img src="assets/pv-note-links.png" alt="节点备注与双链、反向链接" /></div>
+                <div class="slide fit" data-slide="slash"><img src="assets/crop-slash-menu.webp" alt="斜杠命令菜单" /></div>
+                <div class="slide fit" data-slide="tasks"><img src="assets/pv-tasks.png" alt="任务汇总" /></div>
+                <div class="slide fit" data-slide="qr"><img src="assets/pv-qr-modal.png" alt="电脑端扫码配对窗口（二维码中间已模糊处理）" /></div>
+                <div class="slide" data-slide="phone"><div class="phone-duo"><figure><img src="assets/pv-phone-home.png" alt="手机收集首页" /><figcaption>XX软件研发项目 · 收集箱（默认）</figcaption></figure><figure><img src="assets/pv-phone-text.png" alt="手机文字速记" /><figcaption>文字速记 / 拍照 / 相册 / 文件</figcaption></figure></div></div>
+                <div class="slide cover" data-slide="inbox"><img src="assets/pv-inbox-detail.png" alt="收集箱画布（XX软件研发项目）" /></div>
+              </div>
+              <div class="tabs">
+                <button class="on" data-slide="note" data-cap="备注与双链：左侧节点备注 + 右侧出链 3 / 反向链接 1，谁引用了这篇一目了然">备注与双链<i class="prog"></i></button>
+                <button data-slide="slash" data-cap="斜杠命令：敲 / 插入待办、表格、图片、附件、引用、代码块等 10 个基础块 + 引用组">斜杠命令<i class="prog"></i></button>
+                <button data-slide="tasks" data-cap="任务汇总：所有备注里的 - [ ] 自动收拢到任务清单，并标注来源文件">任务汇总<i class="prog"></i></button>
+                <button data-slide="qr" data-cap="扫码配对：电脑出示二维码 + 6 位一次性配对码，同一 Wi-Fi 即可连接">扫码配对<i class="prog"></i></button>
+                <button data-slide="phone" data-cap="手机发送：文字速记、拍照收集、相册多选、上传任意文件，免装 App">手机发送<i class="prog"></i></button>
+                <button data-slide="inbox" data-cap="收集箱：手机发的文字与文件几秒内出现在 XX软件研发项目「收集箱」节点下（放大视图）">收集箱<i class="prog"></i></button>
+              </div>
+              <p class="cap">备注与双链：左侧节点备注 + 右侧出链 3 / 反向链接 1，谁引用了这篇一目了然</p>
+            </div>
+          </div>
+          <div class="copy reveal">
+            <p class="no"><i></i>04 备注 · 双链 · 手机快传</p>
+            <h2>写下来，<br />就自动连起来。</h2>
+            <p class="desc">备注不只是写字：敲 / 插内容块，敲 @ 提及节点、同事与标签，待办自动汇总成任务清单，双链与反向链接把项目串成一张网；手机上扫一扫，照片文件直接到电脑收集箱。</p>
+            <ul class="points">
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>/ 斜杠命令 · @ 提及 · [[双链]]</b> 写完就是标准格式，一键跳转返回</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>任务汇总 · 反向链接</b> 项目里每一条待办与引用都不遗漏</span></li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>手机扫码快传</b> 免装 App，同一 Wi-Fi 局域网直连，文件直达收集箱</span></li>
+            </ul>
+            <a class="mini-link" href="#ch5">查看真实案例里的 26 条双链 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 真实案例 -->
+    <section class="sec" id="ch5">
+      <div class="wrap">
+        <div class="ch" data-chapter>
+          <div class="copy reveal">
+            <p class="no"><i></i>05 真实案例 · XX 软件研发项目</p>
+            <h2>不只是一个导图，<br />而是一个项目。</h2>
+            <p class="desc">演示仓库「XX 软件研发项目」覆盖立项、需求、设计、开发、测试、部署、交付、培训与复盘全生命周期，每个节点都有状态、日期、标签、负责人与备注。</p>
+            <div class="case-stats">
+              <div><b>125</b><span>节点总数</span></div>
+              <div><b>15</b><span>一级文件夹</span></div>
+              <div><b>78</b><span>文件（含 13 个 Office 文档）</span></div>
+              <div><b>26</b><span>备注双链引用</span></div>
+            </div>
+            <div class="chips">
+              <span>15 条前置依赖</span><span>4 个里程碑</span><span>11 个标签 · 8 位负责人</span><span>版本组 v1.0 / v2.0 / 最终稿</span><span>本地优先 · 0% 上传云端</span>
+            </div>
+            <details class="more-case">
+              <summary>查看案例拆解与 15 个阶段时间线</summary>
+              <div class="mc-body">
+                <p><b>案例拆解：</b>按真实软件项目阶段组织：立项材料、需求调研、版本组、架构与开发、测试、部署、交付、培训与复盘。</p>
+                <ol>
+                  <li><b>00 项目立项与章程</b>：立项材料、会议纪要、项目启动会</li>
+                  <li><b>01 需求分析</b>：调研记录、需求规格说明书（3 个版本）</li>
+                  <li><b>02 产品设计 · 03 UI-UX 设计</b>：功能清单、原型、交互稿、视觉规范</li>
+                  <li><b>04 技术架构 · 05 前端 · 06 后端 · 07 数据库与接口</b></li>
+                  <li><b>08 测试与质量 · 09 部署与运维</b></li>
+                  <li><b>10 文档与交付 · 11 用户培训与支持</b></li>
+                  <li><b>12 项目管理 · 13 风险管理 · 14 归档与复盘</b></li>
+                </ol>
+              </div>
+            </details>
+          </div>
+          <div class="stage-wrap reveal">
+            <div class="stage">
+              <div class="stage-head">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="st-title">XX软件研发项目 · 真实仓库实拍</span>
+                <span class="live"><i></i>自动循环演示</span>
+              </div>
+              <div class="win" title="点击画面切换到下一项">
+                <div class="slide shot-wide on" data-slide="overview"><img src="assets/pv-demo-main.png" alt="XX软件研发项目 主界面（完整界面）" /></div>
+                <div class="slide shot-wide" data-slide="gantt"><img src="assets/pv-demo-full-gantt.png" alt="项目进度甘特（完整界面）" /></div>
+                <div class="slide shot-wide" data-slide="kanban"><img src="assets/pv-demo-full-kanban.png" alt="项目看板（完整界面）" /></div>
+              </div>
+              <div class="tabs">
+                <button class="on" data-slide="overview" data-cap="项目全貌：15 个一级文件夹、125 个节点、任务提醒与节点备注一屏掌握">项目全貌<i class="prog"></i></button>
+                <button data-slide="gantt" data-cap="项目进度：15 条前置依赖、4 个里程碑与 22 项逾期提醒">项目进度<i class="prog"></i></button>
+                <button data-slide="kanban" data-cap="任务看板：按状态分列，卡片带日期、标签与负责人">任务看板<i class="prog"></i></button>
+              </div>
+              <p class="cap">项目全貌：15 个一级文件夹、125 个节点、任务提醒与节点备注一屏掌握</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 更多功能 -->
+  <section class="more" id="more">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="k"><i></i>更多功能</p>
+        <h2>还有这些，让项目更顺手。</h2>
+        <p>不堆叠重复内容，每一条都是日常工作真正会用到的细节。</p>
+      </div>
+      <div class="more-grid">
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><h3>文件系统即数据源</h3><p>创建、重命名、移动、删除实时写回磁盘；外部改动自动同步，删除只标记缺失不丢备注。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><div><h3>检查器与版本快照</h3><p>备注、图片、状态、标签、相关方、截止日期集中管理；备注最近 50 个历史版本，文件快照一键恢复。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.2 9l5.8 1.5-4.3 3.8.8 5.7L12 17.3 7.5 20l.8-5.7L4 10.5 9.8 9z"/></svg></div><div><h3>AI 四种上下文范围</h3><p>当前节点 / 当前分支 / 选中节点 / 整个仓库由你指定；未配置 AI 时完全离线可用。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H4zM8 20h8M12 16v4"/></svg></div><div><h3>全屏演示与键盘脑图流</h3><p>大字标题按层级逐级展开，Space 下一层、Esc 退出；键盘即可讲完整张图。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.4 3.3 7.6 8 9 4.7-1.4 8-4.6 8-9V7z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></div><div><h3>许可证与在线更新</h3><p>本地离线验签，一机一码；软件内检查并安装新版本，数据表结构稳定可回退。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg></div><div><h3>Ctrl K 全局搜索</h3><p>一次搜索文件、备注、标签、相关方，结果直达节点与具体内容。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.8"/><path d="M11 18.5h2"/></svg></div><div><h3>手机伴侣 App（安卓）</h3><p>扫码连接、原生拍照与分享上传，体验与手机网页版一致。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h9"/></svg></div><div><h3>批量操作与撤销</h3><p>多选移动、批量改状态 / 标签，操作可撤销；重命名同步备注不丢失。</p></div></div>
+        <div class="mcard reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 4 8l8 4 8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div><div><h3>数据健康与整库 ZIP</h3><p>一键备份 .mindrepo 与全部文件，导出整库 ZIP；异常数据可检查与修复。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <span class="badge"><i></i>最新版本 v1.41.0</span>
+      <h2>把项目，装进一张图。</h2>
+      <p>Windows 10 / 11 x64 · 一次买断，永久可用，含终身免费升级与 7 天全功能试用。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://mindvault-updates.oss-cn-beijing.aliyuncs.com/MindVault-1.41.0-Setup.exe">下载 v1.41.0 安装版
           <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/></svg>
         </a>
-        <a class="btn btn-link" href="#preview">播放功能演示 ↓</a>
+        <a class="btn btn-link" href="download.html">购买与下载详情 →</a>
       </div>
-      <div class="trust">
-        <span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>本地优先，数据在本机</span>
-        <span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>Windows 10 / 11 x64</span>
-        <span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>¥128 终身买断 · B 站一键三连价 ¥118</span>
-      </div>
-    </div>
-    <div class="hero-shot">
-      <div class="frame">
-        <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">MindVault v1.41.0 — XX软件研发项目</span></div>
-        <div class="hero-crop">
-          <img src="assets/pv-demo-main.png" alt="MindVault 1.41 打开 XX软件研发项目 演示仓库" />
-          <a class="hs hs1" href="#preview"><i></i>点击看快速预览</a>
-          <a class="hs hs2" href="#views"><i></i>五种视图</a>
-          <a class="hs hs3" href="#notes"><i></i>备注与双链</a>
-          <div class="float-chip chip-a"><i></i>125 节点 · 15 一级文件夹</div>
-          <div class="float-chip chip-b"><i></i>待办自动提醒 · 已逾期 22 项</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section class="stats">
-    <div class="wrap">
-      <div class="stats-in">
-        <div class="stat"><b data-count="125">125</b><span>节点总数</span></div>
-        <div class="stat"><b data-count="15">15</b><span>一级文件夹</span></div>
-        <div class="stat"><b data-count="78">78</b><span>文件（含 13 个 Office 文档）</span></div>
-        <div class="stat"><b data-count="26">26</b><span>备注双链引用</span></div>
-      </div>
-      <p class="stats-note">真实案例：XX 软件研发项目 · 模拟 XX SaaS 客户服务系统研发全生命周期：立项、需求、设计、开发、测试、交付与复盘</p>
-    </div>
-  </section>
-
-  <!-- 01 快速预览 -->
-  <section class="sec" id="preview">
-    <div class="wrap">
-      <div class="ch" data-chapter>
-        <div class="copy reveal">
-          <p class="eyebrow">01 快速预览</p>
-          <h2>按一下 Enter，<br />任何文件当场看清。</h2>
-          <p class="desc">不再开一堆窗口。焦点只落在你关心的那一块版式上，放大、切换、摘录，一气呵成。</p>
-          <ul class="checks">
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>Word / PPT / PDF</b> 按页面版式呈现，← → 切换同目录文件</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>Excel 大表格</b> 虚拟滚动只渲染可见行，600 行约 0.2 秒</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>系统预览</b> 与资源管理器同款，WPS 专有格式自动优先</span></li>
-          </ul>
-          <a class="arrow-link" href="#case">看看真实项目里的预览 →</a>
-        </div>
-        <div class="stage-wrap reveal">
-          <div class="stage" title="点击画面切换到下一项">
-            <div class="stage-top"><span class="dots"><i></i><i></i><i></i></span><span class="title">快速预览 · 放大看重点</span><span class="auto-state"><i></i>自动循环演示</span></div>
-            <div class="canvas">
-              <div class="slide z-pptx on" data-slide="pptx"><img src="assets/pv-preview-pptx.png" alt="PPT 快速预览" /><div class="spot" style="left:17%;top:13%;right:17%;bottom:24%"></div><div class="hot" style="left:7%;top:8%"><em>1</em><span>原生版式 <small>高保真呈现</small></span></div><div class="hot" style="right:7%;bottom:6%"><em>2</em><span>一键系统预览 <small>资源管理器同款</small></span></div></div>
-              <div class="slide z-xlsx" data-slide="xlsx"><img src="assets/pv-preview-xlsx.png" alt="Excel 快速预览" /><div class="spot" style="left:6%;top:14%;right:6%;bottom:16%"></div><div class="hot" style="right:5%;top:8%"><em>1</em><span>虚拟滚动 <small>只渲染可见行</small></span></div></div>
-              <div class="slide z-docx" data-slide="docx"><img src="assets/pv-preview-docx.png" alt="Word 快速预览" /><div class="spot" style="left:13%;top:12%;right:22%;bottom:30%"></div><div class="hot" style="left:7%;top:8%"><em>1</em><span>版式保真 <small>表格 · 图片 · 标题</small></span></div></div>
-              <div class="slide z-pdf" data-slide="pdf"><img src="assets/pv-preview-pdf.png" alt="PDF 快速预览" /><div class="spot" style="left:13%;top:8%;right:16%;bottom:52%"></div><div class="hot" style="right:7%;top:8%"><em>1</em><span>摘录本页到备注 <small>重点直接带走</small></span></div></div>
-              <div class="slide z-sys" data-slide="sys"><img src="assets/pv-preview-pptx.png" alt="系统预览入口" /><div class="hot" style="right:7%;bottom:7%"><em>↗</em><span>系统预览 <small>WPS / Office / Edge PDF</small></span></div></div>
-            </div>
-          </div>
-          <div class="seg">
-            <button class="on" data-slide="pptx" data-caption="PPT：按真实版式渲染，可上一页 / 下一页，支持摘录本页到备注">PPT 演示<i class="prog"></i></button>
-            <button data-slide="xlsx" data-caption="Excel：Web Worker 解析 + 虚拟滚动，大表格也只渲染眼前几行">Excel 表格<i class="prog"></i></button>
-            <button data-slide="docx" data-caption="Word：标题、段落、表格、图片与页面版式完整保留">Word 文档<i class="prog"></i></button>
-            <button data-slide="pdf" data-caption="PDF：多页缩放、页码定位，支持摘录本页到备注">PDF 文档<i class="prog"></i></button>
-            <button data-slide="sys" data-caption="系统预览：点底栏「系统预览」即可调用本机 Office / WPS / Edge 预览处理器">系统预览<i class="prog"></i></button>
-          </div>
-          <div class="stage-hint"><p class="tab-caption" style="margin:0">PPT：按真实版式渲染，可上一页 / 下一页，支持摘录本页到备注</p><span class="live"><i></i>悬停暂停 · 点击标签或画面切换</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 多视图 + 文件即节点 -->
-  <section class="sec gray" id="views">
-    <div class="wrap">
-      <div class="ch rev" data-chapter>
-        <div class="stage-wrap reveal">
-          <div class="stage" title="点击画面切换到下一项">
-            <div class="stage-top"><span class="dots"><i></i><i></i><i></i></span><span class="title">XX软件研发项目 · 五种视角与文件管理</span><span class="auto-state"><i></i>自动循环演示</span></div>
-            <div class="canvas">
-              <div class="slide cover on" data-slide="map"><img src="assets/pv-demo-view-map.png" alt="导图视图" /><div class="hot" style="left:5%;top:7%"><em>1</em><span>15 个一级文件夹 <small>125 个节点</small></span></div></div>
-              <div class="slide cover" data-slide="kanban"><img src="assets/pv-demo-view-kanban.png" alt="看板视图" /><div class="hot" style="left:5%;top:7%"><em>1</em><span>按状态分列 <small>已完成 26 / 进行中 41</small></span></div></div>
-              <div class="slide cover" data-slide="calendar"><img src="assets/pv-demo-view-calendar.png" alt="日历视图" /><div class="hot" style="left:5%;top:7%"><em>1</em><span>按截止日期排布 <small>拖到某天即可改期</small></span></div></div>
-              <div class="slide cover" data-slide="gantt"><img src="assets/pv-demo-view-gantt.png" alt="甘特视图" /><div class="hot" style="left:5%;top:7%"><em>1</em><span>前置依赖与里程碑 <small>逾期红色标记</small></span></div></div>
-              <div class="slide cover" data-slide="list"><img src="assets/pv-demo-view-list.png" alt="列表视图" /><div class="hot" style="left:5%;top:7%"><em>1</em><span>层级缩进 <small>筛选条件联动</small></span></div></div>
-              <div class="slide cover" data-slide="tree"><img src="assets/pv-demo-tree.png" alt="文件夹树与画布" /><div class="hot" style="left:5%;bottom:7%"><em>2</em><span>文件夹树与画布同步 <small>拖拽即整理</small></span></div></div>
-            </div>
-          </div>
-          <div class="seg">
-            <button class="on" data-slide="map" data-caption="导图：15 个一级文件夹、125 个节点铺在一张画布上，含版本组与自定义连线">导图<i class="prog"></i></button>
-            <button data-slide="kanban" data-caption="看板：已完成 26 / 进行中 41 / 未开始 42 / 待定 1 / 受阻 1，卡片带日期、标签与负责人">看板<i class="prog"></i></button>
-            <button data-slide="calendar" data-caption="日历：按截止日期自动排布，拖到某天即可改期">日历<i class="prog"></i></button>
-            <button data-slide="gantt" data-caption="甘特：15 条前置依赖、4 个里程碑、基线对比与逾期红色标记">甘特<i class="prog"></i></button>
-            <button data-slide="list" data-caption="列表：表格总览 126 行，层级缩进与筛选联动，支持全部展开 / 收起">列表<i class="prog"></i></button>
-            <button data-slide="tree" data-caption="文件即节点：文件夹树与画布实时同步；右键复制路径；多选一键打包 ZIP；自动编号与连线避让">文件管理<i class="prog"></i></button>
-          </div>
-          <div class="stage-hint"><p class="tab-caption" style="margin:0">导图：15 个一级文件夹、125 个节点铺在一张画布上，含版本组与自定义连线</p><span class="live"><i></i>悬停暂停 · 点击标签或画面切换</span></div>
-        </div>
-        <div class="copy reveal">
-          <p class="eyebrow">02 多视图 · 文件即节点</p>
-          <h2>同一个仓库，<br />不同视角。</h2>
-          <p class="desc">导图看结构，看板看进度，日历看节点，甘特看依赖，列表看全量。移动节点就是移动磁盘上的文件，文件夹始终是唯一真相。</p>
-          <ul class="checks">
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>五种视图</b> 导图 / 看板 / 日历 / 甘特 / 列表一键切换，筛选条件同步</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>拖拽即整理 · 右键复制路径 · 多选打包 ZIP</b></span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>自动编号 · 分支编号 · 连线避让</b> 复杂项目一眼看清</span></li>
-          </ul>
-          <a class="arrow-link" href="#case">查看 125 节点的真实案例 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 备注 · 双链 · 手机快传 -->
-  <section class="sec" id="notes">
-    <div class="wrap">
-      <div class="ch" data-chapter>
-        <div class="copy reveal">
-          <p class="eyebrow">03 备注 · 双链 · 手机快传</p>
-          <h2>写下来，<br />就自动连起来。</h2>
-          <p class="desc">备注不只是写字：敲 / 插内容块，敲 @ 提及同事、节点与标签，待办自动汇总成任务清单，双链与反向链接把项目串成一张网。手机上扫一扫，照片文件直接到电脑收集箱。</p>
-          <ul class="checks">
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>斜杠命令 · @ 提及 · [[双链]]</b> 写完就是标准格式，一键跳转返回</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>任务汇总 · 反向链接</b> 项目里每一条待办与引用都不遗漏</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg><span><b>手机扫码快传</b> 免装 App，同一 Wi-Fi 局域网直连，文件直达收集箱</span></li>
-          </ul>
-          <a class="arrow-link" href="#case">看真实案例里的 26 条双链 →</a>
-        </div>
-        <div class="stage-wrap reveal">
-          <div class="stage" title="点击画面切换到下一项">
-            <div class="stage-top"><span class="dots"><i></i><i></i><i></i></span><span class="title">备注与移动协作 · 真实界面</span><span class="auto-state"><i></i>自动循环演示</span></div>
-            <div class="canvas">
-              <div class="slide fit on" data-slide="note"><img src="assets/pv-demo-note.png" alt="XX软件研发项目 节点备注面板" /><div class="spot" style="left:28%;top:13%;right:28%;bottom:14%"></div><div class="hot" style="left:5%;top:7%"><em>1</em><span>节点备注 <small>版本组 · 需求规格说明书</small></span></div></div>
-              <div class="slide fit" data-slide="slash"><img src="assets/crop-slash-menu.webp" alt="斜杠命令菜单" /></div>
-              <div class="slide fit" data-slide="links"><img src="assets/pv-backlinks.png" alt="出链与反向链接" /></div>
-              <div class="slide fit" data-slide="tasks"><img src="assets/pv-tasks.png" alt="任务汇总" /></div>
-              <div class="slide fit" data-slide="qr"><img src="assets/pv-qr.png" alt="电脑端扫码配对窗口" /></div>
-              <div class="slide" data-slide="phone"><div class="phone-duo"><figure><img src="assets/pv-phone-home.png" alt="手机收集首页" /><figcaption>连接到 XX软件研发项目 · 收集箱（默认）</figcaption></figure><figure><img src="assets/pv-phone-text.png" alt="手机文字速记" /><figcaption>文字速记 / 拍照 / 相册 / 文件</figcaption></figure></div></div>
-              <div class="slide fit" data-slide="inbox"><img src="assets/pv-inbox.png" alt="收集箱画布" /></div>
-            </div>
-          </div>
-          <div class="seg">
-            <button class="on" data-slide="note" data-caption="节点备注：版本组「需求规格说明书」备注与演示要点；重命名同步、右键可取消定稿 / 设为最终稿">备注面板<i class="prog"></i></button>
-            <button data-slide="slash" data-caption="斜杠命令：备注里敲 / 弹出待办、表格、图片、附件、引用、代码块等 10 个基础块 + 引用组">斜杠命令<i class="prog"></i></button>
-            <button data-slide="links" data-caption="双链与反向链接：出链 3、反向链接 1，谁引用了这篇一目了然">双链 / 反链<i class="prog"></i></button>
-            <button data-slide="tasks" data-caption="任务汇总：所有备注里的 - [ ] 自动收拢到任务清单，并标注来源文件">任务汇总<i class="prog"></i></button>
-            <button data-slide="qr" data-caption="扫码配对：电脑出示二维码 + 6 位一次性配对码，手机扫码或输入配对码即可连接">扫码配对<i class="prog"></i></button>
-            <button data-slide="phone" data-caption="手机发送：文字速记、拍照收集、相册多选、上传任意文件，一点发送立即进入电脑端「收集箱」">手机发送<i class="prog"></i></button>
-            <button data-slide="inbox" data-caption="收集箱：手机发的照片、文字、文件几秒内出现在电脑端 XX软件研发项目「收集箱」节点下">收集箱<i class="prog"></i></button>
-          </div>
-          <div class="stage-hint"><p class="tab-caption" style="margin:0">节点备注：版本组「需求规格说明书」备注与演示要点；重命名同步、右键可取消定稿 / 设为最终稿</p><span class="live"><i></i>悬停暂停 · 点击标签或画面切换</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 更多功能详情 -->
-  <section class="sec" id="more" style="padding-top:26px">
-    <div class="wrap">
-      <div class="sec-head" style="max-width:760px">
-        <p class="eyebrow">03+ 更多功能 · 细节</p>
-        <h2>细节，决定它好不好用。</h2>
-        <p>除了上面的动态演示，这些细节让 MindVault 在日常项目里更顺手。</p>
-      </div>
-      <div class="bento">
-        <div class="bcard wide">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-          <div>
-            <h3>文件系统即数据源</h3>
-            <p>左侧就是你的磁盘。创建、重命名、移动、删除实时写回文件系统；外部程序改了文件，原生 fs.watch 会自动同步。拖到另一个文件夹松手即完成磁盘移动；删除只标记缺失，不丢失备注与元数据；右键可新建 Word / Excel / PowerPoint / Markdown / TXT。</p>
-            <div class="tags"><span class="tag">拖拽即移动</span><span class="tag">外部改动自动同步</span><span class="tag">右键新建文档</span><span class="tag">备注不丢失</span></div>
-          </div>
-        </div>
-        <div class="bcard">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
-          <h3>全屏演示与键盘脑图流</h3>
-          <p>大字标题按层级逐级展开，Space 下一层、Esc 退出；键盘即可讲完整张图。</p>
-        </div>
-        <div class="bcard">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>检查器 · 版本快照 · 操作历史</h3>
-          <p>写备注、贴图片、改状态、加标签、挂相关方、设截止日期；预览、快照、历史、概览四个页签；备注最近 50 个历史版本，文件快照一键恢复，操作历史可追溯。</p>
-        </div>
-        <div class="bcard wide">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.2 9l5.8 1.5-4.3 3.8.8 5.7L12 17.3 7.5 20l.8-5.7L4 10.5 9.8 9z"/></svg></div>
-          <div>
-            <h3>AI 只读你给它的那一块</h3>
-            <p>不把整个硬盘交给 AI：只发送你指定范围的内容。未配置 AI 时软件完全离线可用。</p>
-            <div class="tags"><span class="tag">当前节点：只发送此节点备注与元数据</span><span class="tag">当前分支：父级与全部子节点</span><span class="tag">选中节点：框选多少发送多少</span><span class="tag">整个仓库：适合全局问答</span></div>
-          </div>
-        </div>
-        <div class="bcard">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.4 3.3 7.6 8 9 4.7-1.4 8-4.6 8-9V7z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></div>
-          <h3>许可证与在线更新</h3>
-          <p>本地离线验签，一机一码；¥128 终身买断（B 站一键三连价 ¥118），含终身免费升级与 7 天全功能试用；软件内可直接检查并安装更新。</p>
-        </div>
-        <div class="bcard wide">
-          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7M16 10h1M16 14h1"/></svg></div>
-          <div>
-            <h3>还有这些顺手的小能力</h3>
-            <p>覆盖日常高频操作，减少来回切换。</p>
-            <div class="tags"><span class="tag">@ 提及与反向链接</span><span class="tag">任务自动汇总</span><span class="tag">手机伴侣 App（安卓）</span><span class="tag">Ctrl K 全局搜索</span><span class="tag">批量操作与撤销</span><span class="tag">数据健康与整库 ZIP</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 真实案例 + 下载（合并为一屏） -->
-  <section class="closing" id="case">
-    <div class="wrap">
-      <div class="closing-card reveal">
-        <div>
-          <p class="eyebrow">04 真实案例 · XX 软件研发项目</p>
-          <h2>不只是一个导图，<br />而是一个项目。</h2>
-          <p class="desc">演示仓库「XX 软件研发项目」以 XX SaaS 客户服务系统研发为背景，覆盖立项、需求、设计、开发、测试、部署、交付、培训与复盘全生命周期。每个节点都有状态、日期、标签、负责人与备注。</p>
-          <div class="chips">
-            <span class="chip">125 节点</span><span class="chip">15 一级文件夹</span><span class="chip">78 文件 · 13 个 Office 文档</span><span class="chip">26 条双链</span><span class="chip">15 条前置依赖</span><span class="chip">4 个里程碑</span><span class="chip">11 个标签 · 8 位负责人</span><span class="chip">版本组 v1.0 / v2.0 / 最终稿</span>
-          </div>
-          <ul class="mini-checks">
-            <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>全格式预览 + 与资源管理器同款的系统预览</li>
-            <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>AI 只读你指定的范围（整仓 / 分支 / 节点 / 备注）</li>
-            <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>项目动态时间线 · 操作历史 · 重命名同步备注</li>
-            <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>本地优先 · 无需账号 · 0% 内容上传云端</li>
-          </ul>
-          <details class="more-case">
-            <summary>查看案例拆解与 15 个阶段时间线</summary>
-            <div class="mc-body">
-              <p><b>案例拆解：</b>演示仓库按真实软件项目阶段组织：立项材料、需求调研、版本组、架构与开发、测试、部署、交付、培训与复盘。每个节点都设置了状态、基线开始日期、截止日期、1–3 个标签、1–2 位负责人与备注。</p>
-              <ol>
-                <li><b>00 项目立项与章程</b>：立项材料、会议纪要、项目启动会</li>
-                <li><b>01 需求分析</b>：调研记录、需求规格说明书（3 个版本）</li>
-                <li><b>02 产品设计 · 03 UI-UX 设计</b>：功能清单、原型、交互稿、视觉规范</li>
-                <li><b>04 技术架构 · 05 前端 · 06 后端 · 07 数据库与接口</b>：架构方案、页面与组件、服务与任务队列、表结构与接口文档</li>
-                <li><b>08 测试与质量 · 09 部署与运维</b>：测试计划与执行、部署配置、监控运维</li>
-                <li><b>10 文档与交付 · 11 用户培训与支持</b>：用户手册、验收材料、培训演示与 FAQ</li>
-                <li><b>12 项目管理 · 13 风险管理 · 14 归档与复盘</b>：周报、里程碑、风险台账、复盘总结</li>
-              </ol>
-              <p style="margin-top:8px"><b>数据一览：</b>11 个标签（高优先级、需求、设计、架构、前端、后端、测试、文档、运维、风险、交付）· 8 位负责人 · 26 条双链 · 15 条前置依赖 · 4 个里程碑（需求冻结、架构评审、上线交付、项目验收）· 版本组_需求规格说明书（v1.0 / v2.0 / 最终稿）· 2 条自定义连线（需求基线、联调测试）· 手机收集 → 收集箱 · 备注斜杠命令 · 任务汇总与反向链接。</p>
-            </div>
-          </details>
-          <div class="marquee" aria-label="支持的预览格式">
-            <div class="marquee-in">
-              <span>PDF</span><span>Word</span><span>Excel</span><span>PowerPoint</span><span>WPS 文字</span><span>WPS 表格</span><span>WPS 演示</span><span>OFD</span><span>DWG</span><span>DXF</span><span>HEIC</span><span>TIFF</span><span>图片</span><span>音视频</span><span>TXT</span><span>Markdown</span><span>ZIP</span><span>7z</span><span>RAR</span>
-              <span>PDF</span><span>Word</span><span>Excel</span><span>PowerPoint</span><span>WPS 文字</span><span>WPS 表格</span><span>WPS 演示</span><span>OFD</span><span>DWG</span><span>DXF</span><span>HEIC</span><span>TIFF</span><span>图片</span><span>音视频</span><span>TXT</span><span>Markdown</span><span>ZIP</span><span>7z</span><span>RAR</span>
-            </div>
-          </div>
-        </div>
-        <div class="dl-box" id="download">
-          <span class="badge-v"><i></i>最新版本 v1.41.0</span>
-          <div class="price">¥128<small>终身买断</small></div>
-          <p class="price-sub">B 站「一键三连」优惠价 <b>¥118</b><br />含终身免费软件升级 · 7 天全功能试用</p>
-          <a class="btn btn-primary" href="https://mindvault-updates.oss-cn-beijing.aliyuncs.com/MindVault-1.41.0-Setup.exe">下载 v1.41.0 安装版
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/></svg>
-          </a>
-          <div class="dl-meta">Windows 10 / 11 x64 · 约 127 MB<br />SHA-256 <code>8dc5595b0627df65359d91d4b22dd40cee9725aa4bb563c4c7071a0bf82ffe47</code></div>
-        </div>
-      </div>
+      <p class="meta">¥128 终身买断 · B 站「一键三连」优惠价 ¥118</p>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1d1d1f"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 22h10M20 32h10M20 42h10M30 22c8 0 8 10 16 10M30 42c8 0 8-10 16-10"/></g><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="17" cy="32" r="3" fill="#fff"/><circle cx="17" cy="42" r="3" fill="#fff"/><circle cx="49" cy="32" r="4" fill="#fff"/></svg>
-          MindVault 思维仓
-        </div>
-        <p>本地优先的文件系统思维导图管理器。<br />Windows 10 / 11 x64 · v1.41.0</p>
-      </div>
-      <div>
-        <h4>产品</h4>
-        <a href="index.html">首页</a>
-        <a href="features.html">功能与案例</a>
-        <a href="download.html">下载与购买</a>
-        <a href="downloads/版本说明.md">版本说明</a>
-      </div>
-      <div>
-        <h4>支持</h4>
-        <a href="legal/eula.md">最终用户许可协议</a>
-        <a href="legal/privacy.md">隐私政策</a>
-        <a href="legal/third-party.md">第三方开源许可</a>
-        <a href="downloads/SHA256.txt">SHA256 校验</a>
-        <a href="downloads/安装说明.txt">安装说明</a>
-      </div>
-      <div>
-        <h4>联系</h4>
-        <p>微信：austinslove</p>
-        <p>QQ 交流群：1015804340</p>
-        <p>¥128 终身买断 · B 站一键三连价 ¥118</p>
-        <p>哔哩哔哩：多边形小海螺</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 MindVault · 本地优先，数据始终在本机</span>
-      <span>v1.41.0 · 最后更新 2026-12-26</span>
-    </div>
+  <div class="wrap footer-in">
+    <span>© 2026 MindVault 思维仓 · 本地优先的文件系统思维导图管理器 · v1.41.0</span>
+    <span class="foot-links"><a href="index.html">首页</a><a href="features.html">功能</a><a href="download.html">下载与购买</a><a href="downloads/版本说明.md">版本说明</a><a href="legal/eula.md">许可协议</a><a href="legal/privacy.md">隐私政策</a><a href="legal/third-party.md">开源许可</a></span>
   </div>
 </footer>
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---------- reveal on scroll + count-up ----------
   const io = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  function countUp(el) {
-    const target = Number(el.dataset.count || el.textContent) || 0;
-    if (reduce || !Number.isFinite(target)) { el.textContent = String(target); return; }
-    const t0 = performance.now(), dur = 1100;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - k, 3);
-      el.textContent = String(Math.round(target * e));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-  const statsIo = new IntersectionObserver((entries) => {
-    for (const en of entries) if (en.isIntersecting) { countUp(en.target); statsIo.unobserve(en.target); }
-  }, { threshold: 0.4 });
-  document.querySelectorAll('[data-count]').forEach((el) => statsIo.observe(el));
-
-  // ---------- chapters: click tabs / stage, auto loop with progress, pause on hover ----------
   const chapters = [...document.querySelectorAll('[data-chapter]')];
   const chIo = new IntersectionObserver((entries) => {
     for (const en of entries) en.target.classList.toggle('inview', en.isIntersecting);
@@ -619,35 +518,20 @@
   chapters.forEach((ch) => chIo.observe(ch));
 
   chapters.forEach((ch) => {
-    const tabs = [...ch.querySelectorAll('.seg button')];
+    const tabs = [...ch.querySelectorAll('.tabs button')];
     const slides = [...ch.querySelectorAll('.slide')];
-    const cap = ch.querySelector('.tab-caption');
-    const cursor = ch.querySelector('.demo-cursor');
+    const cap = ch.querySelector('.cap');
+    const win = ch.querySelector('.win');
     let cur = Math.max(0, tabs.findIndex((b) => b.classList.contains('on')));
-
-    const restartProg = (tab) => {
-      const p = tab.querySelector('.prog');
-      if (!p) return;
-      p.style.animation = 'none';
-      void p.offsetWidth;
-      p.style.animation = '';
-    };
-    const restartCursor = () => {
-      if (!cursor) return;
-      cursor.style.animation = 'none';
-      void cursor.offsetWidth;
-      cursor.style.animation = '';
-    };
     const set = (i) => {
       cur = (i + tabs.length) % tabs.length;
       const key = tabs[cur].dataset.slide;
       tabs.forEach((b, k) => b.classList.toggle('on', k === cur));
       slides.forEach((s) => s.classList.toggle('on', s.dataset.slide === key));
-      if (cap) { cap.textContent = tabs[cur].dataset.caption || ''; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
-      // reset all progress animations, then start active one
+      if (cap) { cap.textContent = tabs[cur].dataset.cap || ''; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
       tabs.forEach((b) => { const p = b.querySelector('.prog'); if (p) p.style.animation = 'none'; });
-      restartProg(tabs[cur]);
-      restartCursor();
+      const p = tabs[cur].querySelector('.prog');
+      if (p) { void p.offsetWidth; p.style.animation = ''; }
     };
     tabs.forEach((b, i) => {
       b.addEventListener('click', (e) => { e.stopPropagation(); set(i); });
@@ -656,29 +540,22 @@
         if (ch.classList.contains('inview') && !ch.classList.contains('paused') && b.classList.contains('on') && !reduce) set(cur + 1);
       });
     });
-    const stage = ch.querySelector('.stage');
     const ripple = (e) => {
-      if (!stage) return;
-      const r = stage.getBoundingClientRect();
-      const sp = document.createElement('span');
-      sp.className = 'ripple';
+      if (!win) return;
+      const r = win.getBoundingClientRect();
+      const sp = document.createElement('span'); sp.className = 'ripple';
       sp.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + 'px';
       sp.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + 'px';
-      stage.appendChild(sp);
-      setTimeout(() => sp.remove(), 650);
+      win.appendChild(sp); setTimeout(() => sp.remove(), 650);
     };
-    if (stage) stage.addEventListener('click', (e) => { ripple(e); set(cur + 1); });
+    if (win) win.addEventListener('click', (e) => { ripple(e); set(cur + 1); });
     ch.addEventListener('mouseenter', () => ch.classList.add('paused'));
     ch.addEventListener('mouseleave', () => ch.classList.remove('paused'));
-    // keyboard ← → when a chapter is in view
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       if (!ch.classList.contains('inview')) return;
-      if (document.activeElement && ch.contains(document.activeElement) && document.activeElement.tagName !== 'BODY') return;
-      e.preventDefault();
-      set(cur + (e.key === 'ArrowRight' ? 1 : -1));
+      e.preventDefault(); set(cur + (e.key === 'ArrowRight' ? 1 : -1));
     });
     if (reduce) set(cur);
   });
