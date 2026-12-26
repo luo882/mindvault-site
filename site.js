@@ -195,26 +195,26 @@
     const SHOW = {
       phone: {
         steps: [
-          { layout: "desk", img: "assets/shot-lan-qr.webp", fx: 0.5, fy: 0.465, s: 2.0, chip: "① 电脑出示二维码", label: "电脑出示二维码", dur: 5200,
+          { layout: "desk", img: "assets/pv-qr.png", fx: 0.5, fy: 0.465, s: 2.0, chip: "① 电脑出示二维码", label: "电脑出示二维码", dur: 5200,
             title: "① 电脑出示二维码与 6 位配对码",
             text: "设置 → 手机收集 → 显示配对二维码：6 位一次性配对码 5 分钟有效，同一 Wi-Fi 局域网直连，不经过任何云服务器。" },
-          { layout: "split", img: "assets/shot-lan-qr.webp", fx: 0.42, fy: 0.44, s: 2.8, phone: "assets/shot-phone-pair.webp", scan: true, chip: "② 手机扫码，免安装", label: "手机扫码即连", dur: 5400,
+          { layout: "split", img: "assets/pv-qr.png", fx: 0.42, fy: 0.44, s: 2.8, phone: "assets/pv-phone-pair.png", scan: true, chip: "② 手机扫码，免安装", label: "手机扫码即连", dur: 5400,
             title: "② 手机扫一扫，免安装 App",
             text: "用手机相机或微信扫一扫，自动填入配对码；也可以手动输入 6 位配对码。连上后手机端立刻显示「已连接到电脑」。" },
-          { layout: "phone", phone: "assets/shot-phone-image.webp", chip: "③ 一键发送到电脑", label: "文字照片文件一键发送", dur: 5200,
+          { layout: "phone", phone: "assets/pv-phone-home.png", chip: "③ 一键发送到电脑", label: "文字照片文件一键发送", dur: 5200,
             title: "③ 文字、照片、文件，一点发送直达电脑",
             text: "文字速记、拍照收集、相册图片、上传文件——数据只在局域网内传输。回到电脑，「收集箱」里已经全部就位。" }
         ]
       },
       inbox: {
         steps: [
-          { layout: "desk", img: "assets/shot-inbox.webp", fx: 0.578, fy: 0.52, s: 1.75, chip: "① 三项内容到达画布", label: "三项内容一个不落", dur: 5200,
+          { layout: "desk", img: "assets/pv-inbox.png", fx: 0.578, fy: 0.52, s: 1.75, chip: "① 三项内容到达画布", label: "三项内容一个不落", dur: 5200,
             title: "① 手机发的三项，几秒内出现在画布上",
             text: "照片、文字速记、文件全部挂在「收集箱」节点下，橙色连线一眼就能看见。" },
-          { layout: "desk", img: "assets/shot-inbox.webp", fx: 0.33, fy: 0.58, s: 1.55, chip: "② 左侧目录树", label: "目录树里的收集箱", dur: 5200,
+          { layout: "desk", img: "assets/pv-inbox.png", fx: 0.33, fy: 0.58, s: 1.55, chip: "② 左侧目录树", label: "目录树里的收集箱", dur: 5200,
             title: "② 目录树里的「收集箱」",
             text: "和普通文件夹一样可以展开、改名、整理；文件就在你自己的磁盘上，外部改动自动同步。" },
-          { layout: "desk", img: "assets/shot-inbox.webp", fx: 0.655, fy: 0.5, s: 1.48, chip: "③ 检查器与归档", label: "检查器与归档", dur: 5200,
+          { layout: "desk", img: "assets/pv-inbox.png", fx: 0.655, fy: 0.5, s: 1.48, chip: "③ 检查器与归档", label: "检查器与归档", dur: 5200,
             title: "③ 检查器一目了然，拖进文件夹就归档",
             text: "右侧显示收集箱里的全部文件与最近更新时间；把文件拖进任何项目文件夹，它就变成了项目里的正式资料。" }
         ]

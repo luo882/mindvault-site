@@ -22,7 +22,6 @@
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html" class="on">首页</a>
       <a href="features.html">功能</a>
-      <a href="case.html">案例</a>
       <a href="download.html">下载与购买</a>
     </nav>
     <a class="nav-cta" href="download.html">¥128 购买</a>
@@ -48,7 +47,7 @@
         <a class="btn btn-primary magnet" href="download.html">下载安装版
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/></svg>
         </a>
-        <a class="btn btn-outline magnet" href="case.html">看看真实案例</a>
+        <a class="btn btn-outline magnet" href="features.html#case">看看真实案例</a>
       </div>
       <p class="price-pill" data-reveal style="--d:.36s"><b>¥128</b> 终身买断 · B 站一键三连优惠价 <b>¥118</b> · 含终身免费软件升级 · 7 天全功能试用</p>
       <p class="hero-meta" data-reveal style="--d:.4s">本地优先 · 无需账号 · 数据始终在本机</p>
@@ -59,7 +58,7 @@
         <img src="assets/shot-map.webp" alt="MindVault v1.41.0 主界面，打开 XX软件研发项目 演示仓库" width="2517" height="1417" />
       </div>
       <div class="hero-phone" aria-hidden="true">
-        <div class="phone-frame"><img src="assets/shot-phone-image.webp" alt="" width="780" height="1688" /></div>
+        <div class="phone-frame"><img src="assets/pv-phone-home.png" alt="" width="780" height="1688" /></div>
         <span class="hero-phone-tip">手机收集 · 局域网直连</span>
       </div>
       <button class="hotspot hs1" type="button" data-goto-tab="phone"><i></i>手机快传</button>
@@ -95,7 +94,7 @@
           <h3 style="margin:0 0 6px;font-size:22px;letter-spacing:-.02em">按一下 Enter，任何文件当场看清。</h3>
           <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.55">Word / Excel / PPT / PDF / WPS、图纸与压缩包都支持；新增与 Windows 资源管理器同款的系统预览，WPS 专有格式自动优先。查看 XX 软件研发项目真实案例演示。</p>
         </div>
-        <a class="btn btn-primary magnet" href="case.html">查看真实案例演示 →</a>
+        <a class="btn btn-primary magnet" href="features.html#preview">查看真实案例演示 →</a>
       </div>
     </div>
   </section>
@@ -123,11 +122,11 @@
 
       <div class="show-stage" id="showStage" data-reveal>
         <div class="show-viewport mode-desk" id="showViewport">
-          <div class="show-desk" id="showDesk"><img id="showDeskImg" src="assets/shot-lan-qr.webp" alt="真实界面演示画面" /></div>
+          <div class="show-desk" id="showDesk"><img id="showDeskImg" src="assets/pv-qr.png" alt="真实界面演示画面" /></div>
           <div class="show-cardbg" id="showCardBg"></div>
           <div class="show-card" id="showCard"><img id="showCardImg" src="assets/crop-slash-menu.webp" alt="备注斜杠菜单放大画面" /></div>
           <div class="show-phonewrap" id="showPhoneWrap">
-            <div class="phone-frame"><img id="showPhoneImg" src="assets/shot-phone-image.webp" alt="手机收集页面" /><i class="scanline" id="scanline"></i></div>
+            <div class="phone-frame"><img id="showPhoneImg" src="assets/pv-phone-home.png" alt="手机收集页面" /><i class="scanline" id="scanline"></i></div>
           </div>
           <div class="show-tag" id="showTag">① 电脑出示二维码</div>
           <div class="show-live"><i></i>真实界面截图</div>
@@ -141,7 +140,7 @@
           </div>
         </div>
       </div>
-      <p class="show-more" data-reveal>想看更多细节？<a class="link" href="features.html#new">功能页逐项拆解</a>　<a class="link" href="case.html#gallery">案例页全部截图</a></p>
+      <p class="show-more" data-reveal>想看更多细节？<a class="link" href="features.html#new">功能页逐项拆解</a>　<a class="link" href="features.html#case">功能页全部演示</a></p>
     </div>
   </section>
 
@@ -149,8 +148,8 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="kicker" data-reveal>一套数据，四种视角</p>
-        <h2 class="section-title" data-reveal style="--d:.05s">同一批文件，<br /><span class="dim">换四种看法。</span></h2>
+        <p class="kicker" data-reveal>一套数据，五种视角</p>
+        <h2 class="section-title" data-reveal style="--d:.05s">同一批文件，<br /><span class="dim">换五种看法。</span></h2>
         <p class="section-sub" data-reveal style="--d:.1s">切换视图不会复制任何数据，状态、日期与负责人始终一致。下面的截图来自真实演示仓库「XX软件研发项目」。</p>
       </div>
       <div class="center" data-reveal>
@@ -159,13 +158,15 @@
           <button data-view-tab="kanban" data-caption="看板：按状态分列，卡片显示截止日期、标签色点与负责人。" role="tab">看板</button>
           <button data-view-tab="gantt" data-caption="甘特：基线、截止日期、前置依赖与里程碑一目了然。" role="tab">甘特</button>
           <button data-view-tab="calendar" data-caption="日历：按截止日期自动排布，拖到某天即可改期。" role="tab">日历</button>
+          <button data-view-tab="list" data-caption="列表：层级缩进与筛选联动，126 行一键全部展开 / 收起。" role="tab">列表</button>
         </div>
       </div>
       <div class="tab-stage" data-reveal>
-        <img class="on" data-view-shot="map" src="assets/shot-map.webp" alt="导图视图" />
-        <img data-view-shot="kanban" src="assets/shot-kanban.webp" alt="看板视图" loading="lazy" />
-        <img data-view-shot="gantt" src="assets/shot-gantt.webp" alt="甘特视图" loading="lazy" />
-        <img data-view-shot="calendar" src="assets/shot-calendar.webp" alt="日历视图" loading="lazy" />
+        <img class="on" data-view-shot="map" src="assets/pv-demo-view-map.png" alt="导图视图" />
+        <img data-view-shot="kanban" src="assets/pv-demo-view-kanban.png" alt="看板视图" loading="lazy" />
+        <img data-view-shot="list" src="assets/pv-demo-view-list.png" alt="列表视图" loading="lazy" />
+        <img data-view-shot="gantt" src="assets/pv-demo-view-gantt.png" alt="甘特视图" loading="lazy" />
+        <img data-view-shot="calendar" src="assets/pv-demo-view-calendar.png" alt="日历视图" loading="lazy" />
       </div>
       <p class="tab-caption" id="tabCaption">导图：15 个一级文件夹在画布上铺开，双击打开、右键更多。</p>
     </div>
@@ -231,10 +232,10 @@
           <div class="case-list">
             <div><b>125</b><span>节点总数</span></div>
             <div><b>15</b><span>一级文件夹</span></div>
-            <div><b>76</b><span>文件（含 13 个 Office 文档）</span></div>
+            <div><b>78</b><span>文件（含 13 个 Office 文档）</span></div>
             <div><b>26</b><span>备注双链引用</span></div>
           </div>
-          <p style="margin-top:24px"><a class="link" href="case.html">查看完整案例</a></p>
+          <p style="margin-top:24px"><a class="link" href="features.html#case">查看完整案例与功能</a></p>
         </div>
       </div>
     </div>
@@ -303,8 +304,7 @@
       </div>
       <div>
         <h4>产品</h4>
-        <a href="features.html">功能</a>
-        <a href="case.html">案例</a>
+        <a href="features.html">功能与案例</a>
         <a href="download.html">下载与购买</a>
         <a href="downloads/版本说明.md">版本说明</a>
       </div>
